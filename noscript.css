@@ -1,0 +1,7 @@
+/* Loaded only when JavaScript is off: content that reveal.js and the page
+   scripts would fade in has to be visible from the start. */
+.reveal, .cm-reveal, .pc-reveal, .ug-reveal, .al-rev, .al-rev-l, .al-rev-scale,
+.rp-cite-card, .cm-stage {
+    opacity: 1 !important;
+    transform: none !important;
+}

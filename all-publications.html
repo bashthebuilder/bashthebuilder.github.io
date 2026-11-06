@@ -19,6 +19,7 @@
     <meta name="twitter:description" content="The complete, searchable publication archive of Dr. Shoaib Jameel — 102 papers across conferences, journals, workshops, and book chapters, filterable by research interest.">
     <meta name="twitter:image" content="https://bashthebuilder.github.io/Shoaib_Profile_ID.jpg">
     <link rel="stylesheet" href="style.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,7 +86,7 @@
             <a href="publications.html" style="color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.95rem;">&larr; Back to Research Themes</a>
             <span class="section-title" style="display:block; margin-top: 1.5rem;">The Complete Archive</span>
             <h1 style="font-size: 3rem;">All Publications.</h1>
-            <p class="lead" style="max-width: 800px;">Every conference paper, journal article, workshop paper, and book chapter — 101 in total, spanning 2008 to 2026. Search by keyword or filter by research interest below.</p>
+            <p class="lead" style="max-width: 800px;">Every conference paper, journal article, workshop paper, and book chapter — 102 in total, spanning 2008 to 2026. Search by keyword or filter by research interest below.</p>
         </section>
 
         <section class="grid" style="margin-bottom: 3rem;">
@@ -105,7 +106,7 @@
 
         <section style="margin-bottom: 3rem;">
             <span class="section-title">Publications per Year</span>
-            <div class="card" id="year-chart-wrap" style="position: relative;">
+            <div class="card" id="year-chart-wrap" style="position: relative;" tabindex="0" role="region" aria-label="Publications per year chart">
                 <svg id="year-chart" width="100%" height="280" style="min-width: 700px; display: block;"></svg>
                 <div id="chart-tooltip"></div>
             </div>
@@ -120,6 +121,7 @@
 
         <section style="margin-bottom: 4rem;">
             <div class="card">
+                <noscript><p style="color: var(--text-muted);">This list needs JavaScript. The same publications are in the <a href="ShoaibJameel_CV.pdf" style="color:#a5b4fc;">full CV (PDF)</a>.</p></noscript>
                 <div id="pub-list"></div>
                 <p id="no-results" style="color: var(--text-muted); display: none; text-align: center; padding: 2rem 0;">No publications match your search.</p>
             </div>
@@ -136,7 +138,7 @@
         const ALL_PUBS = [
           {title:"PRADA: Fostering Culturally Adaptive Dialogue Agents via Personality", venue:"The 5th Asia-Pacific Chapter of the Association for Computational Linguistics & the 15th International Joint Conference on Natural Language Processing.", year:"2026", kind:"Conference", url:null, tags:["Natural Language Processing"]},
           {title:"Calibrated by Design: Toward Uncertainty-Aware Federated Prompt-Tuning for Trustworthy Low-Resource NLP", venue:"UK AI Research Symposium.", year:"2026", kind:"Conference", url:null, tags:["Natural Language Processing", "Deep Neural Networks"]},
-          {title:"PROCS: Uncertainty-Aware Knowledge Graph Embeddings via Conceptual Spaces", venue:"35th International ACM Conference on Knowledge and Information Management (CIKM 2026). Accepted.", year:"2026", kind:"Conference", url:null, tags:[]},
+          {title:"PROCS: Uncertainty-Aware Knowledge Graph Embeddings via Conceptual Spaces", venue:"35th International ACM Conference on Information and Knowledge Management (CIKM 2026). Accepted.", year:"2026", kind:"Conference", url:null, tags:[]},
           {title:"FLICK: Few-Label Incremental Learning for Low-Resource Dialects", venue:"The International Conference Language Technologies for Low-resource Languages (LaTeLL 2026).", year:"2026", kind:"Conference", url:null, tags:["Natural Language Processing"]},
           {title:"Long Context Modeling with Ranked Memory-Augmented Retrieval", venue:"The 64th Annual Meeting of the Association for Computational Linguistics (ACL) full paper.", year:"2026", kind:"Conference", url:null, tags:["Web Search & Information Retrieval", "Natural Language Processing"]},
           {title:"TAGS: A Test-Time Generalist–Specialist Framework with Retrieval-Augmented Reasoning and Verification", venue:"The 64th Annual Meeting of the Association for Computational Linguistics (ACL) full paper.", year:"2026", kind:"Conference", url:null, tags:["Web Search & Information Retrieval"]},

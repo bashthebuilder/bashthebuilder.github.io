@@ -19,6 +19,7 @@
     <meta name="twitter:description" content="Knowledge graphs that know what they don't know — PICASO replaces rigid points with probability clouds, matching deep GNNs at O(1) cost with calibrated uncertainty.">
     <meta name="twitter:image" content="https://bashthebuilder.github.io/Shoaib_Profile_ID.jpg">
     <link rel="stylesheet" href="style.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,9 +41,9 @@
         @media (max-width: 700px) { .pc-compare-grid { grid-template-columns: 1fr; } }
         .pc-compare { border-radius: 18px; padding: 1.8rem; border: 1px solid var(--glass-border); }
         .pc-compare.old { background: linear-gradient(135deg, rgba(239,68,68,0.08), transparent); border-color: rgba(239,68,68,0.25); }
-        .pc-compare.old h4 { color: #f87171; }
+        .pc-compare.old h4, .pc-compare.old .as-h4 { color: #f87171; }
         .pc-compare.new { background: linear-gradient(135deg, rgba(99,102,241,0.1), transparent); border-color: rgba(99,102,241,0.3); }
-        .pc-compare.new h4 { color: #a5b4fc; }
+        .pc-compare.new h4, .pc-compare.new .as-h4 { color: #a5b4fc; }
 
         /* Toggle demo */
         .pc-toggle-btns { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; flex-wrap: wrap; justify-content: center; }
@@ -190,10 +191,10 @@
             <h1 class="liquid-text" style="font-size: 3.1rem; letter-spacing: -2px;">Knowledge Graphs That Know What They Don't Know.</h1>
             <p class="lead" style="margin: 0 auto 2rem; max-width: 820px;"><strong style="color:#fff;">PICASO</strong> — Probabilistic Conceptual Spaces Sensemaking under Uncertainty — replaces every rigid point in a knowledge graph with a <span class="highlight-text">probability cloud</span>. It matches heavyweight graph neural networks on accuracy, runs at the speed of a lookup table, and — unlike either — tells you exactly how confident it is.</p>
             <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-                <a href="https://github.com/ubaidazam/PICASO" target="_blank" rel="noopener" class="tag" style="padding: 14px 28px; background: #6366f1; color: white; text-decoration: none;">View on GitHub →</a>
+                <a href="https://github.com/ubaidazam/PICASO" target="_blank" rel="noopener" class="tag" style="padding: 14px 28px; background: #5b5ef0; color: white; text-decoration: none;">View on GitHub →</a>
                 <a href="https://ubaidazam.github.io/PICASO/" target="_blank" rel="noopener" class="tag" style="padding: 14px 28px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border);">Read the Full Project Blog →</a>
             </div>
-            <span style="display:inline-block; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">Last updated 25 July 2026</span>
+            <span style="display:inline-block; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">Last updated 6 November 2026</span>
         </section>
 
         <!-- Stats -->
@@ -318,15 +319,15 @@
 
             <div class="pc-idea-grid">
                 <div class="card pc-idea-card">
-                    <h4 style="color:#fff;">🎲 Incomplete Knowledge</h4>
+                    <h3 class="as-h4" style="color:#fff;">🎲 Incomplete Knowledge</h3>
                     <p style="color: var(--text-muted); font-size: 0.92rem;">We never observe the full conceptual space — only sparse facts. We need to represent what we know <em>and</em> what we don't.</p>
                 </div>
                 <div class="card pc-idea-card">
-                    <h4 style="color:#fff;">☁️ Gaussians = Soft Convex Regions</h4>
+                    <h3 class="as-h4" style="color:#fff;">☁️ Gaussians = Soft Convex Regions</h3>
                     <p style="color: var(--text-muted); font-size: 0.92rem;">A Gaussian has high density at the prototype, fading outward — exactly how Gärdenfors describes concepts.</p>
                 </div>
                 <div class="card pc-idea-card">
-                    <h4 style="color:#fff;">🔁 Learning = Posterior Updating</h4>
+                    <h3 class="as-h4" style="color:#fff;">🔁 Learning = Posterior Updating</h3>
                     <p style="color: var(--text-muted); font-size: 0.92rem;">New evidence sharpens the Gaussian (more certain) or shifts it (revised belief) — naturally handling evolving knowledge.</p>
                 </div>
             </div>
@@ -395,10 +396,10 @@
 
             <h3 style="margin-bottom: 1rem;">Link Prediction: FB15k-237 &amp; WN18RR</h3>
             <div class="card" style="padding: 2rem;">
-                <div class="pc-table-wrap">
+                <div class="pc-table-wrap" tabindex="0" role="region" aria-label="Scrollable results table">
                     <table class="pc-table">
                         <thead><tr><th>Model</th><th>Methodology</th><th colspan="4">FB15k-237</th><th colspan="4">WN18RR</th></tr>
-                        <tr><th></th><th></th><th>MRR</th><th>H@1</th><th>H@3</th><th>H@10</th><th>MRR</th><th>H@1</th><th>H@3</th><th>H@10</th></tr></thead>
+                        <tr><th>Model</th><th>Approach</th><th>MRR</th><th>H@1</th><th>H@3</th><th>H@10</th><th>MRR</th><th>H@1</th><th>H@3</th><th>H@10</th></tr></thead>
                         <tbody>
                             <tr><td>TransE</td><td>Translational</td><td>.294</td><td>—</td><td>—</td><td>.465</td><td>.226</td><td>—</td><td>—</td><td>.501</td></tr>
                             <tr><td>RotatE</td><td>Complex Rotation</td><td>.338</td><td>.241</td><td>.375</td><td>.533</td><td>.476</td><td>.428</td><td>.492</td><td>.571</td></tr>
@@ -415,7 +416,7 @@
             <h3 style="margin: 2.5rem 0 1rem;">Triple Classification: Is This Fact True?</h3>
             <div class="card" style="padding: 2rem;">
                 <p style="color: var(--text-muted); margin-bottom: 1rem;">Given <em>(NATO, instance of, Military Alliance)</em> — can the model tell if it's true or false?</p>
-                <div class="pc-table-wrap">
+                <div class="pc-table-wrap" tabindex="0" role="region" aria-label="Scrollable results table">
                     <table class="pc-table">
                         <thead><tr><th>Model</th><th>Accuracy</th><th>PR-AUC</th><th>ROC-AUC</th></tr></thead>
                         <tbody>
@@ -431,7 +432,7 @@
 
             <h3 style="margin: 2.5rem 0 1rem;">Ablation Study: What Actually Makes PICASO Work?</h3>
             <div class="card" style="padding: 2rem;">
-                <div class="pc-table-wrap">
+                <div class="pc-table-wrap" tabindex="0" role="region" aria-label="Scrollable results table">
                     <table class="pc-table">
                         <thead><tr><th>Variant</th><th>MRR</th><th>Hits@1</th><th>Hits@3</th><th>Hits@10</th></tr></thead>
                         <tbody>
@@ -481,7 +482,7 @@
             <p class="pc-plain" style="max-width: 64ch; margin: 0 auto 2rem; text-align:center; border:none;"><strong>Plain English:</strong> uncertainty is how "spread out" both entity clouds are. If both are tight, the model is confident. If either is diffuse, it flags the prediction.</p>
 
             <div class="card" style="padding: 2rem; margin-bottom: 2rem;">
-                <h4 style="margin-bottom: 1rem;">Uncertainty-Stratified Accuracy — FB15k-237 (Hits@1)</h4>
+                <h3 class="as-h4" style="margin-bottom: 1rem;">Uncertainty-Stratified Accuracy — FB15k-237 (Hits@1)</h3>
                 <svg viewBox="0 0 620 300" class="pc-chart-svg">
                     <line x1="30" y1="260" x2="590" y2="260" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
                     <line x1="30" y1="260" x2="30" y2="20" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
@@ -506,11 +507,11 @@
 
             <div class="pc-compare-grid">
                 <div class="pc-compare new">
-                    <h4>High Confidence</h4>
+                    <h3 class="as-h4">High Confidence</h3>
                     <p style="color: var(--text-muted); font-size: 0.95rem;">Query: <em>(Battle of Stalingrad, part of, ??)</em><br>Prediction: World War II ✓<br>Confidence: 92%</p>
                 </div>
                 <div class="pc-compare old">
-                    <h4>Low Confidence</h4>
+                    <h3 class="as-h4">Low Confidence</h3>
                     <p style="color: var(--text-muted); font-size: 0.95rem;">Query: <em>(Obscure Unit X, country, ??)</em><br>Prediction: Germany ⚠<br>Confidence: 34% — verify!</p>
                 </div>
             </div>
@@ -530,7 +531,7 @@
             </div>
 
             <div class="card" style="padding: 2rem;">
-                <h4 style="margin-bottom: 1rem;">Selective Prediction: Act on What's Reliable</h4>
+                <h3 class="as-h4" style="margin-bottom: 1rem;">Selective Prediction: Act on What's Reliable</h3>
                 <p style="color: var(--text-muted); margin-bottom: 1.5rem;">3,000 test triples, split into three tiers by model uncertainty:</p>
                 <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
                     <div style="border: 1px solid rgba(52,211,153,0.35); background: rgba(52,211,153,0.06); border-radius: 14px; padding: 1.5rem; text-align:center;">
@@ -557,7 +558,7 @@
                 <h2 style="font-size: 2.2rem;">Where Language Models Get Their Confidence From.</h2>
                 <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Large language models are extraordinary at fluent generation and at absorbing enormous amounts of world knowledge implicitly. What they are <em>not</em> built to do is give you a calibrated probability that one specific fact is true — and asking one to check is expensive: billions of opaque parameters, prone to confidently hallucinating an answer rather than admitting uncertainty. PICASO isn't trying to replace that generative fluency. It's a fast, calibrated, geometrically verifiable reasoning layer that can sit <em>underneath</em> it.</p>
 
-                <h4 style="color:#fff; margin-bottom: 0.8rem;">Already Demonstrated: Text-Enhanced Entity Initialisation</h4>
+                <h3 class="as-h4" style="color:#fff; margin-bottom: 0.8rem;">Already Demonstrated: Text-Enhanced Entity Initialisation</h3>
                 <p style="color: var(--text-muted); margin-bottom: 1rem;">PICASO already uses an LLM to seed its own geometry. <strong style="color:#fff;">Llama 3.2 (3B, run entirely locally)</strong> generated encyclopedic descriptions for 20,607 entities lacking Wikipedia text — combined with 20,808 entities that already had it, for 41,411 entities enriched with text in total. Each description is passed through a sentence-transformer to initialise that entity's Gaussian mean \(\mu_e\), replacing random initialisation with something semantically meaningful.</p>
                 <div class="card" style="background: rgba(0,0,0,0.25); padding: 1.5rem; margin-bottom: 1rem;">
                     <p style="color:#94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem;">The Prompt</p>
@@ -567,7 +568,7 @@
                 </div>
                 <p style="color: var(--text-muted); margin-bottom: 1.5rem;">The result wasn't just better accuracy — it <strong style="color:#fff;">improved uncertainty calibration</strong>, with almost no hallucination, entirely on local hardware.</p>
 
-                <h4 style="color:#fff; margin-bottom: 0.8rem;">The Bigger Picture</h4>
+                <h3 class="as-h4" style="color:#fff; margin-bottom: 0.8rem;">The Bigger Picture</h3>
                 <p style="color: var(--text-muted); margin-bottom: 0;">An LLM-based agent could query PICASO as an O(1) fact-verification layer before asserting a claim — giving generative AI a principled, geometric way to say "I don't know" instead of hallucinating confidently. This is <a href="publications.html" style="color:#a5b4fc;">Pillar I of my research</a> — probabilistic foundations — doing exactly the job it was designed for: keeping today's language models honest.</p>
             </div>
         </section>
@@ -605,15 +606,15 @@
 
             <div class="pc-wp-grid">
                 <div class="card pc-wp-card" style="--c:#818cf8;">
-                    <h4 style="color:#fff;">Temporal Reasoning</h4>
+                    <h3 class="as-h4" style="color:#fff;">Temporal Reasoning</h3>
                     <p style="color: var(--text-muted); font-size: 0.92rem;">Facts have a validity period — knowledge has a "half-life." The goal is probability clouds that drift and expand continuously over time, rather than staying frozen at a single snapshot.</p>
                 </div>
                 <div class="card pc-wp-card" style="--c:#a855f7;">
-                    <h4 style="color:#fff;">Multi-Source Fusion</h4>
+                    <h3 class="as-h4" style="color:#fff;">Multi-Source Fusion</h3>
                     <p style="color: var(--text-muted); font-size: 0.92rem;">Text-initialisation already proved the value of language. The next step fuses structured facts and textual evidence end-to-end, not just at initialisation.</p>
                 </div>
                 <div class="card pc-wp-card" style="--c:#ec4899;">
-                    <h4 style="color:#fff;">Inductive Reasoning</h4>
+                    <h3 class="as-h4" style="color:#fff;">Inductive Reasoning</h3>
                     <p style="color: var(--text-muted); font-size: 0.92rem;">New entities appear constantly in real intelligence. The goal is to reason about them instantly from their neighbourhood in the graph — no retraining required.</p>
                 </div>
             </div>
@@ -623,22 +624,22 @@
         <section id="publications" style="margin-bottom: 4rem;">
             <span class="section-title">Publications &amp; Open Resources</span>
             <h2 style="font-size: 2.2rem;">Papers, Code, and What's Public.</h2>
-            <p style="color: var(--text-muted); max-width: 64ch; margin-bottom: 2rem;">All three original work packages have been completed and exceeded, with two papers already in the pipeline.</p>
+            <p style="color: var(--text-muted); max-width: 64ch; margin-bottom: 2rem;">All three original work packages have been completed and exceeded, with one paper published, one accepted, and a third in preparation.</p>
 
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
                 <div class="card" style="padding: 1.8rem;">
                     <span class="tag">Published · LREC 2026</span>
-                    <h4 style="color:#fff; margin: 0.6rem 0;">FLiP: Lightweight Cross-Lingual Federated Prompt Tuning for Low-Resource Languages</h4>
+                    <h3 class="as-h4" style="color:#fff; margin: 0.6rem 0;">FLiP: Lightweight Cross-Lingual Federated Prompt Tuning for Low-Resource Languages</h3>
                     <p style="color: var(--text-muted); font-size: 0.9rem;"><a href="https://ubaidazam.github.io/" target="_blank" rel="noopener" style="color:#a5b4fc;">Ubaid Azam</a>, <a href="https://mbzuai.ac.ae/study/faculty/imran-razzak/" target="_blank" rel="noopener" style="color:#a5b4fc;">Imran Razzak</a>, Shoaib Jameel. Privacy-preserving training for sensitive defence data: 16% trainable parameters, 90% GPU memory reduction, zero raw data shared.</p>
                 </div>
                 <div class="card" style="padding: 1.8rem;">
-                    <span class="tag">Under Review · Targeting CIKM 2026</span>
-                    <h4 style="color:#fff; margin: 0.6rem 0;">PROCS: Uncertainty-Aware Knowledge Representation via Conceptual Spaces</h4>
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">Ubaid Azam, Shoaib Jameel. Submitted as a short paper to SIGIR 2026; now being strengthened with reviewer feedback for resubmission. The core PICASO engine paper.</p>
+                    <span class="tag">Accepted · CIKM 2026</span>
+                    <h3 class="as-h4" style="color:#fff; margin: 0.6rem 0;">PROCS: Uncertainty-Aware Knowledge Graph Embeddings via Conceptual Spaces</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Ubaid Azam, Imran Razzak, Steven Schockaert, Shoaib Jameel. The core PICASO engine paper.</p>
                 </div>
                 <div class="card" style="padding: 1.8rem;">
                     <span class="tag">In Preparation</span>
-                    <h4 style="color:#fff; margin: 0.6rem 0;">T-PICASO: Continuous-Time Probabilistic Conceptual Spaces</h4>
+                    <h3 class="as-h4" style="color:#fff; margin: 0.6rem 0;">T-PICASO: Continuous-Time Probabilistic Conceptual Spaces</h3>
                     <p style="color: var(--text-muted); font-size: 0.9rem;">Ubaid Azam, Shoaib Jameel, <a href="https://profiles.cardiff.ac.uk/staff/schockaerts1" target="_blank" rel="noopener" style="color:#a5b4fc;">Steven Schockaert</a>. Extends PICASO with the temporal reasoning direction described in <a href="#whats-next" style="color:#a5b4fc;">What's Next</a>.</p>
                 </div>
             </div>
@@ -653,7 +654,7 @@
         </section>
 
         <div style="text-align: center; margin-bottom: 4rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-            <a href="https://github.com/ubaidazam/PICASO" target="_blank" rel="noopener" class="tag" style="padding: 16px 32px; background: #6366f1; color: white; text-decoration: none; font-size: 1.1rem;">View on GitHub →</a>
+            <a href="https://github.com/ubaidazam/PICASO" target="_blank" rel="noopener" class="tag" style="padding: 16px 32px; background: #5b5ef0; color: white; text-decoration: none; font-size: 1.1rem;">View on GitHub →</a>
             <a href="publications.html" class="tag" style="padding: 16px 32px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border); font-size: 1.1rem;">See the Research Throughline →</a>
             <a href="industry.html" class="tag" style="padding: 16px 32px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border); font-size: 1.1rem;">Industry Impact →</a>
         </div>

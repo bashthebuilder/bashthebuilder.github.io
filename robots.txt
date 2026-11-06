@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /myth-content/
 
 Sitemap: https://bashthebuilder.github.io/sitemap.xml

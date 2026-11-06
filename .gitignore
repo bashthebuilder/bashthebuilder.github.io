@@ -51,3 +51,7 @@ Desktop.ini
 # publisher-copyrighted (AAAI, ACM), so they are not republished here; the page
 # links to arXiv and the IJCAI proceedings instead. Same anchoring as /PICASO/.
 /ConceptualSpaces/
+
+# Originals of the undergraduate material. The published copies are in
+# evidence/undergraduate-work/ and assets/undergraduate-work/. Same anchoring as /PICASO/.
+/UndergraduateWork/

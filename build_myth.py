@@ -180,6 +180,7 @@ def build_entry_page(entry, newer, older):
 {meta_tags(title, desc, url, article=entry, image=card)}
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="myth.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -219,7 +220,7 @@ def build_entry_page(entry, newer, older):
                 <span class="section-title">Disagree?</span>
                 <h2 style="font-size: 1.7rem; margin-bottom: 1.2rem;">If you have better data, that is the most useful thing you can send me.</h2>
                 <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-                    <a href="mailto:{EMAIL}" class="tag" style="padding: 14px 28px; background:#6366f1; color:#fff; text-decoration:none;">Argue with me</a>
+                    <a href="mailto:{EMAIL}" class="tag" style="padding: 14px 28px; background:#5b5ef0; color:#fff; text-decoration:none;">Argue with me</a>
                     <a href="myth.html#subscribe" class="tag" style="padding: 14px 28px; background:rgba(255,255,255,0.05); color:#fff; text-decoration:none; border:1px solid var(--glass-border);">Subscribe</a>
                     <a href="myth.html" class="tag" style="padding: 14px 28px; background:rgba(255,255,255,0.05); color:#fff; text-decoration:none; border:1px solid var(--glass-border);">Every MyTh</a>
                 </div>
@@ -285,6 +286,7 @@ def build_index(entries):
 {meta_tags(title, desc, url)}
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="myth.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -350,7 +352,7 @@ def build_index(entries):
                 <h2 style="font-size: 2rem; margin-bottom: 1.2rem;">MyTh {int(entries[0]['number']) + 1:03d} is being argued with itself.</h2>
                 <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 64ch;">These arrive when a thought is finished rather than on a schedule. If you want to disagree with one &mdash; particularly if you have better data &mdash; that is the most useful thing you can send me.</p>
                 <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-                    <a href="mailto:{EMAIL}" class="tag" style="padding: 14px 28px; background:#6366f1; color:#fff; text-decoration:none;">Argue with me</a>
+                    <a href="mailto:{EMAIL}" class="tag" style="padding: 14px 28px; background:#5b5ef0; color:#fff; text-decoration:none;">Argue with me</a>
                     <a href="#subscribe" class="tag" style="padding: 14px 28px; background:rgba(255,255,255,0.05); color:#fff; text-decoration:none; border:1px solid var(--glass-border);">Subscribe</a>
                     <a href="publications.html" class="tag" style="padding: 14px 28px; background:rgba(255,255,255,0.05); color:#fff; text-decoration:none; border:1px solid var(--glass-border);">The peer-reviewed version</a>
                 </div>
@@ -397,6 +399,16 @@ def build_index(entries):
 
 # ---------------------------------------------------------------------- feed
 
+def settle_counters(body):
+    """Counters start at 0 and rely on reveal.js, which feed readers do not run."""
+    def final(m):
+        attrs = dict(re.findall(r'data-(\w+)="([^"]*)"', m.group(1)))
+        dec = int(attrs.get("dec", 0))
+        sep = "," if attrs.get("group") == "true" else ""
+        return f'{attrs.get("pre", "")}{float(attrs["count"]):{sep}.{dec}f}{attrs.get("post", "")}'
+    return re.sub(r'<span class="counter"([^>]*)>0</span>', final, body)
+
+
 def build_feed(entries):
     updated = max(e["iso"] for e in entries)
     out = ['<?xml version="1.0" encoding="utf-8"?>',
@@ -423,7 +435,7 @@ def build_feed(entries):
         # Relative links only resolve in a reader if they are made absolute.
         content = re.sub(r'(href|src)="(?!https?:|mailto:|#)([^"]+)"',
                          lambda m: f'{m.group(1)}="{SITE}/{m.group(2)}"',
-                         rewrite_crossrefs(e["body"]))
+                         settle_counters(rewrite_crossrefs(e["body"])))
         out += [
             '  <entry>',
             f'    <title>MyTh {e["number"]} · {strip_tags(e["title"])}</title>',

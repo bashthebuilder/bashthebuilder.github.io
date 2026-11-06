@@ -19,6 +19,7 @@
     <meta name="twitter:description" content="Entities are points. Properties are convex regions. Similarity is distance. An interactive tour of conceptual spaces.">
     <meta name="twitter:image" content="https://bashthebuilder.github.io/Shoaib_Profile_ID.jpg">
     <link rel="stylesheet" href="style.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -56,7 +57,7 @@
         .cs-btn:hover { color: #fff; border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
         .cs-btn.active { background: rgba(99,102,241,0.22); border-color: #818cf8; color: #fff; }
         .cs-btn:focus-visible { outline: 2px solid #818cf8; outline-offset: 3px; }
-        .cs-btn-primary { background: #6366f1; border-color: #6366f1; color: #fff; }
+        .cs-btn-primary { background: #5b5ef0; border-color: #6366f1; color: #fff; }
         .cs-btn-primary:hover { background: #818cf8; }
 
         /* ---------- figure 1: anatomy ---------- */
@@ -195,7 +196,7 @@
         }
         .cs-node.now::before { background: #ec4899; border-color: #ec4899; box-shadow: 0 0 0 6px rgba(236,72,153,0.18); }
         .cs-node-year { font-size: 0.78rem; font-weight: 800; letter-spacing: 1.5px; color: #a5b4fc; text-transform: uppercase; }
-        .cs-node h4 { font-size: 1.1rem; color: #fff; margin: 0.2rem 0 0.35rem; line-height: 1.35; }
+        .cs-node h4, .cs-node .as-h4 { font-size: 1.1rem; color: #fff; margin: 0.2rem 0 0.35rem; line-height: 1.35; }
         .cs-node p { color: var(--text-muted); font-size: 0.97rem; }
         .cs-node .cs-venue { display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.8px; padding: 3px 10px; border-radius: 100px; background: rgba(255,255,255,0.06); color: #cbd5e1; margin-bottom: 0.4rem; }
 
@@ -212,7 +213,7 @@
             color: #cbd5e1; font-size: 0.95rem; overflow-x: auto; text-align: center;
         }
         .cs-formula .cs-hl { color: #a5b4fc; font-weight: 700; }
-        .cs-hint { font-size: 0.85rem; color: #64748b; font-style: italic; margin-top: 0.7rem; }
+        .cs-hint { font-size: 0.85rem; color: #94a3b8; font-style: italic; margin-top: 0.7rem; }
         .cs-paper-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
         .cs-paper { display: block; padding: 1.4rem; border-radius: 16px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.025); text-decoration: none; transition: 0.3s cubic-bezier(.16,.8,.3,1); }
         .cs-paper:hover { transform: translateY(-5px); border-color: rgba(129,140,248,0.55); background: rgba(99,102,241,0.07); }
@@ -248,7 +249,7 @@
         table.cs-matrix tr.cs-row:hover { background: rgba(255,255,255,0.035); }
         table.cs-matrix tr.cs-row.hide { display: none; }
         .cs-cap { color: #e2e8f0; font-weight: 600; font-size: 0.98rem; }
-        .cs-cap::after { content: ' +'; color: #64748b; font-weight: 400; }
+        .cs-cap::after { content: ' +'; color: #94a3b8; font-weight: 400; }
         tr.cs-row.open .cs-cap::after { content: ' \2212'; }
         .cs-mark { display: inline-flex; align-items: center; justify-content: center;
             min-width: 2.1rem; padding: 2px 8px; border-radius: 100px;
@@ -283,7 +284,7 @@
         .cs-facets { display: grid; grid-template-columns: 1fr; gap: 1.6rem; }
         @media (min-width: 820px) { .cs-facets { grid-template-columns: 0.9fr 1.6fr; } }
         .cs-facet-title { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.6px; color: #e2e8f0; margin-bottom: 0.15rem; }
-        .cs-facet-sub { font-size: 0.78rem; color: #64748b; margin-bottom: 0.7rem; }
+        .cs-facet-sub { font-size: 0.78rem; color: #94a3b8; margin-bottom: 0.7rem; }
         .cs-legend { display: flex; flex-wrap: wrap; gap: 1.1rem; margin-bottom: 1.1rem; }
         .cs-legend span { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
         .cs-legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
@@ -323,13 +324,14 @@
         ol.cs-refs li { counter-increment: ref; position: relative; padding: 0.5rem 0 0.5rem 2.3rem;
             font-size: 0.9rem; color: var(--text-muted); border-bottom: 1px solid rgba(255,255,255,0.05); max-width: none; }
         ol.cs-refs li::before { content: '[' counter(ref) ']'; position: absolute; left: 0; top: 0.5rem;
-            color: #64748b; font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 700; }
+            color: #94a3b8; font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 700; }
         ol.cs-refs a { color: #a5b4fc; text-decoration: none; }
         ol.cs-refs a:hover { text-decoration: underline; }
 
         @media (prefers-reduced-motion: reduce) {
             .cs-ent, .cs-bar-fill, .cs-rank-list li, .cs-hull { transition: none !important; }
         }
+            main p a:not([class]), main li a:not([class]) { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -375,7 +377,7 @@
             <h1 class="liquid-text" style="font-size: 3.1rem; letter-spacing: -2px; line-height: 1.08;">Meaning Has a Shape.</h1>
             <p class="lead" style="margin: 0 auto 2rem; max-width: 840px;">A <strong style="color:#fff;">conceptual space</strong> is a way of representing meaning as geometry. Entities become <span class="highlight-text">points</span>. Properties become <span class="highlight-text">convex regions</span>. Similarity becomes <span class="highlight-text">distance</span>. Nothing is a symbol you have to look up, and nothing is a weight you cannot read. Everything below is live &mdash; drag it, break it, watch it reason.</p>
             <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-                <a href="#cs-anatomy" class="tag" style="padding: 14px 28px; background: #6366f1; color: white; text-decoration: none;">Build one, step by step &darr;</a>
+                <a href="#cs-anatomy" class="tag" style="padding: 14px 28px; background: #5b5ef0; color: white; text-decoration: none;">Build one, step by step &darr;</a>
                 <a href="#cs-limits" class="tag" style="padding: 14px 28px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border);">What they cannot do</a>
                 <a href="resources.html" class="tag" style="padding: 14px 28px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border);">PICASO, what I do now &rarr;</a>
             </div>
@@ -508,7 +510,7 @@
                     <div>
                         <div style="font-size:0.78rem; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#a5b4fc; margin-bottom:0.6rem;" id="cs-d-title">Ranked along the direction</div>
                         <ol class="cs-rank-list" id="cs-d-list"></ol>
-                        <p style="font-size:0.86rem; color:#64748b; margin-top:0.9rem;" id="cs-d-note"></p>
+                        <p style="font-size:0.86rem; color:#94a3b8; margin-top:0.9rem;" id="cs-d-note"></p>
                     </div>
                 </div>
 
@@ -791,37 +793,37 @@
             <div class="cs-rail">
                 <div class="cs-node reveal" data-reveal-delay="0">
                     <span class="cs-node-year">2016</span>
-                    <h4>Entity Embeddings with Conceptual Subspaces as a Basis for Plausible Reasoning</h4>
+                    <h3 class="as-h4">Entity Embeddings with Conceptual Subspaces as a Basis for Plausible Reasoning</h3>
                     <span class="cs-venue">ECAI &middot; The Hague</span>
                     <p>The first scalable construction. 1.29 million Wikipedia entities, semantic types as low-dimensional subspaces enforced by nuclear-norm regularisation, salient properties recoverable as directions. <a href="https://arxiv.org/abs/1602.05765" target="_blank" rel="noopener" style="color:#a5b4fc;">arXiv &rarr;</a></p>
                 </div>
                 <div class="cs-node reveal" data-reveal-delay="80">
                     <span class="cs-node-year">2016</span>
-                    <h4>Plausible Reasoning based on Qualitative Entity Embeddings</h4>
+                    <h3 class="as-h4">Plausible Reasoning based on Qualitative Entity Embeddings</h3>
                     <span class="cs-venue">IJCAI &middot; New York &middot; invited</span>
                     <p>The qualitative reading of the same machinery, presented to the reasoning community rather than the representation-learning one. <a href="https://ijcai.org/proceedings/2016/0605.pdf" target="_blank" rel="noopener" style="color:#a5b4fc;">Proceedings &rarr;</a></p>
                 </div>
                 <div class="cs-node reveal" data-reveal-delay="160">
                     <span class="cs-node-year">2017</span>
-                    <h4>Inductive Reasoning about Ontologies Using Conceptual Spaces</h4>
+                    <h3 class="as-h4">Inductive Reasoning about Ontologies Using Conceptual Spaces</h3>
                     <span class="cs-venue">AAAI &middot; San Francisco</span>
                     <p>With Zied Bouraoui. Gaussian concepts, a normal-inverse-&chi;&sup2; prior, and inductive completion of both the ABox and the TBox &mdash; with the description logic repairing the inductive conclusions where they conflict. This is the paper Figure 5 comes from, and the first Bayesian move in the line.</p>
                 </div>
                 <div class="cs-node reveal" data-reveal-delay="240">
                     <span class="cs-node-year">2017</span>
-                    <h4>MEmbER: Max-Margin Based Embeddings for Entity Retrieval</h4>
+                    <h3 class="as-h4">MEmbER: Max-Margin Based Embeddings for Entity Retrieval</h3>
                     <span class="cs-venue">SIGIR &middot; Tokyo</span>
                     <p>Interpretability made the training objective rather than a post-hoc analysis: query terms become separating hyperplanes learned jointly with the entity positions, so a text query can be read straight off the geometry.</p>
                 </div>
                 <div class="cs-node reveal" data-reveal-delay="320">
                     <span class="cs-node-year">2017&ndash;18</span>
-                    <h4>Regions, relations and the limits of directions</h4>
+                    <h3 class="as-h4">Regions, relations and the limits of directions</h3>
                     <span class="cs-venue">CoNLL &middot; ACL &middot; COLING</span>
                     <p>Modelling context words as regions rather than vectors; unsupervised distributional relation vectors; and a hard second look at relation induction in word embeddings, which found the standard evaluation considerably more forgiving than it should be.</p>
                 </div>
                 <div class="cs-node now reveal" data-reveal-delay="400">
                     <span class="cs-node-year">2025&ndash;2026 &middot; now</span>
-                    <h4>PICASO &mdash; conceptual spaces, made properly Bayesian</h4>
+                    <h3 class="as-h4">PICASO &mdash; conceptual spaces, made properly Bayesian</h3>
                     <span class="cs-venue">Alan Turing Institute &middot; MoD</span>
                     <p>Every point becomes a distribution. The last limitation in the ledger above, taken seriously.</p>
                 </div>
@@ -841,7 +843,7 @@
                 <p style="color: var(--text-muted); margin-bottom: 1.8rem;">It is funded by the <a href="https://www.turing.ac.uk/" target="_blank" rel="noopener" style="color:#a5b4fc;">Alan Turing Institute</a>'s Defence &amp; Security Programme for the UK Ministry of Defence, I am the Principal Investigator, and the core engine is built with my PhD student <a href="https://ubaidazam.github.io/" target="_blank" rel="noopener" style="color:#a5b4fc;">Ubaid Azam</a>. It matches deep graph neural networks on link prediction while running at the cost of an embedding lookup &mdash; and, unlike any of them, reports calibrated uncertainty natively.</p>
 
                 <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-                    <a href="resources.html" class="tag" style="padding: 14px 28px; background: #6366f1; color: white; text-decoration: none;">The PICASO deep-dive &rarr;</a>
+                    <a href="resources.html" class="tag" style="padding: 14px 28px; background: #5b5ef0; color: white; text-decoration: none;">The PICASO deep-dive &rarr;</a>
                     <a href="https://github.com/ubaidazam/PICASO" target="_blank" rel="noopener" class="tag" style="padding: 14px 28px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border);">Code on GitHub</a>
                     <a href="https://ubaidazam.github.io/PICASO/" target="_blank" rel="noopener" class="tag" style="padding: 14px 28px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border);">Project blog</a>
                 </div>
@@ -1556,7 +1558,7 @@
             var MAX = 288;
             var head = document.createElement('div');
             head.className = 'cs-bar-row';
-            head.style.cssText = 'font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:#64748b;font-weight:800;margin-bottom:0.3rem;';
+            head.style.cssText = 'font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:#94a3b8;font-weight:800;margin-bottom:0.3rem;';
             head.innerHTML = '<span>Semantic type</span><span>Dimensions selected</span><span style="text-align:right">Dims</span>';
             host.appendChild(head);
 
@@ -2017,7 +2019,7 @@
                 host.innerHTML =
                     '<table class="cs-numbers"><thead><tr><th>Task</th><th>GPT-4</th><th>GPT-3 davinci</th><th>DeBERTa</th></tr></thead>' +
                     '<tbody>' + rows + '</tbody></table>' +
-                    '<p style="font-size:0.82rem;color:#64748b;margin-top:0.6rem;">GPT-4 has no sweetness score because it could not produce a ranking of the 590 items. ' +
+                    '<p style="font-size:0.82rem;color:#94a3b8;margin-top:0.6rem;">GPT-4 has no sweetness score because it could not produce a ranking of the 590 items. ' +
                     'GPT-3 curie, not charted, scored 36.0 on sweetness.</p>';
                 btn.addEventListener('click', function () {
                     var open = host.hasAttribute('hidden');

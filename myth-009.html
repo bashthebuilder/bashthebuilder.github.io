@@ -29,6 +29,7 @@
     <meta property="article:tag" content="My research">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="myth.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -142,7 +143,7 @@
                 </div>
             </div>
 
-            <h4 data-n="ONE">What I measured</h4>
+            <h2 data-n="ONE">What I measured</h2>
 
             <p>The method is the one behind the <a href="tokenizer-tax.html">tokenizer tax interactive</a>. Take Article 1 of the Universal Declaration of Human Rights, which has been professionally translated into almost every written language, and count how many tokens each tokenizer needs for each translation. For this entry I added seven more Indian languages to the original nineteen, and ran the lot through five tokenizers: the one behind GPT-4, the one behind GPT-4o, Google's Gemma 3, Sarvam's, and BharatGen's Param 2. To check the method, I reran OpenAI's two tokenizers the new way and compared the result with the numbers already published on this site. All 38 matched exactly.<a class="cit" href="#s9-11">11</a></p>
 
@@ -177,7 +178,7 @@
 
             <p><strong>Sarvam and Gemma 3 give the same answer on half the table.</strong> On Hindi, Marathi, Bengali, Tamil and Urdu, the counts are identical to the token. Sarvam only pulls ahead on Gujarati, Punjabi, Kannada, Malayalam and Telugu. That pattern was too neat to be chance, so I looked inside.</p>
 
-            <h4 data-n="TWO">A vocabulary is a budget</h4>
+            <h2 data-n="TWO">A vocabulary is a budget</h2>
 
             <p>A tokenizer's vocabulary is a fixed-size list of the pieces it is allowed to use. Gemma 3's has 262,144 entries. So does Sarvam's. When I compared the two lists entry by entry, 239,316 of Sarvam's entries (91.3%) turned out to be character-for-character identical to Gemma 3's.<a class="cit" href="#s9-11">11</a></p>
 
@@ -191,7 +192,7 @@
 
             <p>For a model built to serve India, that is a defensible choice. Nobody should be running Thai through Sarvam. But it punctures the idea that the tokenizer tax gets solved one national model at a time. Each national vocabulary moves the tax onto the speakers it was not built for. Of the tokenizers I measured, the one that did best on Amharic was Google&rsquo;s Gemma 3, at 83 tokens against 206 for GPT-4o and 305 for Param 2. It was not anyone&rsquo;s national one. Speakers of languages without a well-funded state behind them depend, as before, on whether the big general-purpose models decide to include them.</p>
 
-            <h4 data-n="THREE">Whose foundations?</h4>
+            <h2 data-n="THREE">Whose foundations?</h2>
 
             <p>&ldquo;Sovereign&rdquo; is doing a lot of work in these launches, so it is worth itemising what each one actually owns. Every claim below is from the builders' own announcements or model cards, except the tokenizer figures, which are mine.</p>
 
@@ -233,7 +234,7 @@
 
             <p>None of this is a scandal. Fine-tuning an open model is how most of the field works, and choosing a strong partner is a reasonable way to move fast. But it does mean &ldquo;sovereign&rdquo; covers very different things. It can mean training from scratch on home compute. It can mean commissioning a model from a foreign company under that company's licence. It can mean post-training someone else's model on local data. These are different arrangements, with different consequences for who can change the model, who can withdraw it, and who learns how to build the next one. They deserve different words.</p>
 
-            <h4 data-n="FOUR">A nation is not a language</h4>
+            <h2 data-n="FOUR">A nation is not a language</h2>
 
             <p>The deeper problem with the national framing is that the unit is wrong. India alone has 22 scheduled languages written in 12 scripts, which is exactly why Sarvam had to make the choices it did.<a class="cit" href="#s9-2">2</a> &ldquo;An Indian model&rdquo; is a coalition of many language models sharing one budget.</p>
 
@@ -243,11 +244,11 @@
 
             <div class="myth-pull">The model can be national. The knowledge it looks up is still mostly in English.</div>
 
-            <h4 data-n="FIVE">And the scores are mostly self-reported</h4>
+            <h2 data-n="FIVE">And the scores are mostly self-reported</h2>
 
             <p>One last caution, which applies to every launch above. Sarvam's benchmark tables are its own.<a class="cit" href="#s9-2">2</a> HUMAIN's claim that humain-m3 achieved &ldquo;the highest average score&rdquo; across seven Arabic benchmarks comes from its own evaluation.<a class="cit" href="#s9-5">5</a> That is normal for a launch, and it is not an accusation. But MyTh 002 described work showing that cultural evaluations of language models can move more when the question is reformatted than when the country is changed.<a class="cit" href="#s9-14">14</a> Until there are independent evaluations, in the actual dialects and registers people use, claims that a national model &ldquo;understands&rdquo; its country should be read as hopes.</p>
 
-            <h4 data-n="WHAT I THINK">Build them, but stop calling them a fix</h4>
+            <h2 data-n="WHAT I THINK">Build them, but stop calling them a fix</h2>
 
             <p>I am in favour of these models. Someone has to care about Odia, Santali and Manipuri tokenization, and the market on its own was never going to. Sarvam making tokenizer efficiency a headline feature, and publishing a comparison with other tokenizers, is the easy win MyTh 002 complained nobody was taking. Param 2 bringing Hindi close to its own English cost is a real achievement. But four things follow from the measurements, and none of them is in the launch speeches.</p>
 
@@ -261,7 +262,7 @@
             <p>The national model is a good idea sold with the wrong slogan. It does not make the language problem go away. It moves it, prices it and hands it to someone. The least we can ask is to be told who.</p>
 
             <div class="myth-src">
-                <h4>Sources</h4>
+                <h2>Sources</h2>
                 <ol>
                     <li id="s9-1">Press Information Bureau, Government of India, <cite>Cabinet Approves Ambitious IndiaAI Mission to Strengthen the AI Innovation Ecosystem</cite>, 7 March 2024. Budget outlay of Rs 10,371.92 crore, including public AI compute of 10,000 or more GPUs and investment in indigenous foundation models. <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2012355" target="_blank" rel="noopener">pib.gov.in</a></li>
                     <li id="s9-2">Sarvam AI, <cite>Open-Sourcing Sarvam 30B and 105B</cite>, 6 March 2026. Source of: &ldquo;trained from scratch&rdquo;; training &ldquo;conducted entirely in India on compute provided under the IndiaAI mission&rdquo;; &ldquo;we optimized tokenization&rdquo;; tokenizer &ldquo;optimized for efficient tokenization across all 22 scheduled Indian languages, spanning 12 different scripts&rdquo; and &ldquo;significantly more efficient for low-resource languages such as Odia, Santali, and Manipuri (Meitei)&rdquo;; the Indus web-search quotation; and the benchmark tables. <a href="https://www.sarvam.ai/blogs/sarvam-30b-105b" target="_blank" rel="noopener">sarvam.ai</a></li>
@@ -297,7 +298,7 @@
                 <span class="section-title">Disagree?</span>
                 <h2 style="font-size: 1.7rem; margin-bottom: 1.2rem;">If you have better data, that is the most useful thing you can send me.</h2>
                 <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-                    <a href="mailto:shoaib.jameel@gmail.com" class="tag" style="padding: 14px 28px; background:#6366f1; color:#fff; text-decoration:none;">Argue with me</a>
+                    <a href="mailto:shoaib.jameel@gmail.com" class="tag" style="padding: 14px 28px; background:#5b5ef0; color:#fff; text-decoration:none;">Argue with me</a>
                     <a href="myth.html#subscribe" class="tag" style="padding: 14px 28px; background:rgba(255,255,255,0.05); color:#fff; text-decoration:none; border:1px solid var(--glass-border);">Subscribe</a>
                     <a href="myth.html" class="tag" style="padding: 14px 28px; background:rgba(255,255,255,0.05); color:#fff; text-decoration:none; border:1px solid var(--glass-border);">Every MyTh</a>
                 </div>

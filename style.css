@@ -145,7 +145,7 @@ p, li, blockquote, dd, figcaption { max-width: 64ch; }
     position: fixed;
     top: -60px;
     left: 1rem;
-    background: #6366f1;
+    background: #5b5ef0;
     color: #fff;
     padding: 12px 20px;
     border-radius: 8px;
@@ -417,7 +417,7 @@ h1 {
     font-size: 0.95rem;
     text-transform: uppercase;
     letter-spacing: 3px;
-    color: #6366f1;
+    color: #818cf8;
     font-weight: 800;
     margin-bottom: 1.5rem;
     display: block;
@@ -425,6 +425,9 @@ h1 {
 
 h2 { font-size: 3.2rem; margin-bottom: 2.5rem; font-weight: 800; letter-spacing: -2px; }
 h3 { font-size: 2.4rem; margin-bottom: 2rem; font-weight: 700; letter-spacing: -1px; }
+/* Heading level fixed for screen readers; size unchanged. */
+.as-h3 { font-size: 2.4rem; margin-bottom: 2rem; font-weight: 700; letter-spacing: -1px; }
+.as-h4 { font-size: 1em; margin-bottom: 0; font-weight: 700; letter-spacing: normal; }
 
 .grid {
     display: grid;
@@ -505,7 +508,7 @@ footer {
     list-style: none;
 }
 .acc-item summary::-webkit-details-marker { display: none; }
-.acc-summary-text h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.acc-summary-text h3, .acc-summary-text .as-h3 { font-size: 1.5rem; margin-bottom: 0.4rem; }
 .acc-summary-sub { color: var(--text-muted); font-size: 1rem; font-weight: 600; }
 .acc-summary-icon {
     flex-shrink: 0;
@@ -620,7 +623,7 @@ footer {
     .container { padding: 0 1.25rem; }
     h1 { font-size: 2.5rem; letter-spacing: -1.5px; }
     h2 { font-size: 1.9rem; letter-spacing: -1px; margin-bottom: 1.5rem; }
-    h3 { font-size: 1.5rem; letter-spacing: -0.5px; margin-bottom: 1.2rem; }
+    h3, .as-h3 { font-size: 1.5rem; letter-spacing: -0.5px; margin-bottom: 1.2rem; }
     .lead { font-size: 1.2rem; }
     .card { padding: 1.75rem; border-radius: 20px; }
     .stat-value { font-size: 2.6rem; }

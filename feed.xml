@@ -29,24 +29,24 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;75&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;75%&lt;/b&gt;
         &lt;span&gt;Fewer tokens for ten Indian languages when OpenAI changed tokenizer in 2024&lt;a class=&quot;cit&quot; href=&quot;#s9-11&quot;&gt;11&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;21&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;21%&lt;/b&gt;
         &lt;span&gt;Further saving from India&#x27;s Sarvam tokenizer over GPT-4o&#x27;s&lt;a class=&quot;cit&quot; href=&quot;#s9-11&quot;&gt;11&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;91&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;91%&lt;/b&gt;
         &lt;span&gt;Share of Sarvam&#x27;s tokenizer vocabulary identical to Google&#x27;s Gemma 3. GPT-4o&#x27;s: 65%&lt;a class=&quot;cit&quot; href=&quot;#s9-11&quot;&gt;11&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;6.8&quot; data-dec=&quot;1&quot;&gt;0&lt;/span&gt;&amp;times;&lt;/b&gt;
+        &lt;b&gt;6.8&amp;times;&lt;/b&gt;
         &lt;span&gt;What the same tokenizer costs Thai, compared with Gemma 3&lt;a class=&quot;cit&quot; href=&quot;#s9-11&quot;&gt;11&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;ONE&quot;&gt;What I measured&lt;/h4&gt;
+&lt;h2 data-n=&quot;ONE&quot;&gt;What I measured&lt;/h2&gt;
 
 &lt;p&gt;The method is the one behind the &lt;a href=&quot;https://bashthebuilder.github.io/tokenizer-tax.html&quot;&gt;tokenizer tax interactive&lt;/a&gt;. Take Article 1 of the Universal Declaration of Human Rights, which has been professionally translated into almost every written language, and count how many tokens each tokenizer needs for each translation. For this entry I added seven more Indian languages to the original nineteen, and ran the lot through five tokenizers: the one behind GPT-4, the one behind GPT-4o, Google&#x27;s Gemma 3, Sarvam&#x27;s, and BharatGen&#x27;s Param 2. To check the method, I reran OpenAI&#x27;s two tokenizers the new way and compared the result with the numbers already published on this site. All 38 matched exactly.&lt;a class=&quot;cit&quot; href=&quot;#s9-11&quot;&gt;11&lt;/a&gt;&lt;/p&gt;
 
@@ -81,7 +81,7 @@
 
 &lt;p&gt;&lt;strong&gt;Sarvam and Gemma 3 give the same answer on half the table.&lt;/strong&gt; On Hindi, Marathi, Bengali, Tamil and Urdu, the counts are identical to the token. Sarvam only pulls ahead on Gujarati, Punjabi, Kannada, Malayalam and Telugu. That pattern was too neat to be chance, so I looked inside.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;TWO&quot;&gt;A vocabulary is a budget&lt;/h4&gt;
+&lt;h2 data-n=&quot;TWO&quot;&gt;A vocabulary is a budget&lt;/h2&gt;
 
 &lt;p&gt;A tokenizer&#x27;s vocabulary is a fixed-size list of the pieces it is allowed to use. Gemma 3&#x27;s has 262,144 entries. So does Sarvam&#x27;s. When I compared the two lists entry by entry, 239,316 of Sarvam&#x27;s entries (91.3%) turned out to be character-for-character identical to Gemma 3&#x27;s.&lt;a class=&quot;cit&quot; href=&quot;#s9-11&quot;&gt;11&lt;/a&gt;&lt;/p&gt;
 
@@ -95,7 +95,7 @@
 
 &lt;p&gt;For a model built to serve India, that is a defensible choice. Nobody should be running Thai through Sarvam. But it punctures the idea that the tokenizer tax gets solved one national model at a time. Each national vocabulary moves the tax onto the speakers it was not built for. Of the tokenizers I measured, the one that did best on Amharic was Google&amp;rsquo;s Gemma 3, at 83 tokens against 206 for GPT-4o and 305 for Param 2. It was not anyone&amp;rsquo;s national one. Speakers of languages without a well-funded state behind them depend, as before, on whether the big general-purpose models decide to include them.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;THREE&quot;&gt;Whose foundations?&lt;/h4&gt;
+&lt;h2 data-n=&quot;THREE&quot;&gt;Whose foundations?&lt;/h2&gt;
 
 &lt;p&gt;&amp;ldquo;Sovereign&amp;rdquo; is doing a lot of work in these launches, so it is worth itemising what each one actually owns. Every claim below is from the builders&#x27; own announcements or model cards, except the tokenizer figures, which are mine.&lt;/p&gt;
 
@@ -137,7 +137,7 @@
 
 &lt;p&gt;None of this is a scandal. Fine-tuning an open model is how most of the field works, and choosing a strong partner is a reasonable way to move fast. But it does mean &amp;ldquo;sovereign&amp;rdquo; covers very different things. It can mean training from scratch on home compute. It can mean commissioning a model from a foreign company under that company&#x27;s licence. It can mean post-training someone else&#x27;s model on local data. These are different arrangements, with different consequences for who can change the model, who can withdraw it, and who learns how to build the next one. They deserve different words.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FOUR&quot;&gt;A nation is not a language&lt;/h4&gt;
+&lt;h2 data-n=&quot;FOUR&quot;&gt;A nation is not a language&lt;/h2&gt;
 
 &lt;p&gt;The deeper problem with the national framing is that the unit is wrong. India alone has 22 scheduled languages written in 12 scripts, which is exactly why Sarvam had to make the choices it did.&lt;a class=&quot;cit&quot; href=&quot;#s9-2&quot;&gt;2&lt;/a&gt; &amp;ldquo;An Indian model&amp;rdquo; is a coalition of many language models sharing one budget.&lt;/p&gt;
 
@@ -147,11 +147,11 @@
 
 &lt;div class=&quot;myth-pull&quot;&gt;The model can be national. The knowledge it looks up is still mostly in English.&lt;/div&gt;
 
-&lt;h4 data-n=&quot;FIVE&quot;&gt;And the scores are mostly self-reported&lt;/h4&gt;
+&lt;h2 data-n=&quot;FIVE&quot;&gt;And the scores are mostly self-reported&lt;/h2&gt;
 
 &lt;p&gt;One last caution, which applies to every launch above. Sarvam&#x27;s benchmark tables are its own.&lt;a class=&quot;cit&quot; href=&quot;#s9-2&quot;&gt;2&lt;/a&gt; HUMAIN&#x27;s claim that humain-m3 achieved &amp;ldquo;the highest average score&amp;rdquo; across seven Arabic benchmarks comes from its own evaluation.&lt;a class=&quot;cit&quot; href=&quot;#s9-5&quot;&gt;5&lt;/a&gt; That is normal for a launch, and it is not an accusation. But MyTh 002 described work showing that cultural evaluations of language models can move more when the question is reformatted than when the country is changed.&lt;a class=&quot;cit&quot; href=&quot;#s9-14&quot;&gt;14&lt;/a&gt; Until there are independent evaluations, in the actual dialects and registers people use, claims that a national model &amp;ldquo;understands&amp;rdquo; its country should be read as hopes.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;WHAT I THINK&quot;&gt;Build them, but stop calling them a fix&lt;/h4&gt;
+&lt;h2 data-n=&quot;WHAT I THINK&quot;&gt;Build them, but stop calling them a fix&lt;/h2&gt;
 
 &lt;p&gt;I am in favour of these models. Someone has to care about Odia, Santali and Manipuri tokenization, and the market on its own was never going to. Sarvam making tokenizer efficiency a headline feature, and publishing a comparison with other tokenizers, is the easy win MyTh 002 complained nobody was taking. Param 2 bringing Hindi close to its own English cost is a real achievement. But four things follow from the measurements, and none of them is in the launch speeches.&lt;/p&gt;
 
@@ -165,7 +165,7 @@
 &lt;p&gt;The national model is a good idea sold with the wrong slogan. It does not make the language problem go away. It moves it, prices it and hands it to someone. The least we can ask is to be told who.&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s9-1&quot;&gt;Press Information Bureau, Government of India, &lt;cite&gt;Cabinet Approves Ambitious IndiaAI Mission to Strengthen the AI Innovation Ecosystem&lt;/cite&gt;, 7 March 2024. Budget outlay of Rs 10,371.92 crore, including public AI compute of 10,000 or more GPUs and investment in indigenous foundation models. &lt;a href=&quot;https://pib.gov.in/PressReleasePage.aspx?PRID=2012355&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;pib.gov.in&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s9-2&quot;&gt;Sarvam AI, &lt;cite&gt;Open-Sourcing Sarvam 30B and 105B&lt;/cite&gt;, 6 March 2026. Source of: &amp;ldquo;trained from scratch&amp;rdquo;; training &amp;ldquo;conducted entirely in India on compute provided under the IndiaAI mission&amp;rdquo;; &amp;ldquo;we optimized tokenization&amp;rdquo;; tokenizer &amp;ldquo;optimized for efficient tokenization across all 22 scheduled Indian languages, spanning 12 different scripts&amp;rdquo; and &amp;ldquo;significantly more efficient for low-resource languages such as Odia, Santali, and Manipuri (Meitei)&amp;rdquo;; the Indus web-search quotation; and the benchmark tables. &lt;a href=&quot;https://www.sarvam.ai/blogs/sarvam-30b-105b&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;sarvam.ai&lt;/a&gt;&lt;/li&gt;
@@ -203,28 +203,28 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;5102&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;5102&lt;/b&gt;
         &lt;span&gt;Senior and junior academic staff on Hong Kong&#x27;s general university funds in 2020/21. In 2012/13 it was 5,094&lt;a class=&quot;cit&quot; href=&quot;#s8-1&quot;&gt;1&lt;/a&gt;&lt;a class=&quot;cit&quot; href=&quot;#s8-3&quot;&gt;3&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;26&quot; data-pre=&quot;+&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;+26%&lt;/b&gt;
         &lt;span&gt;Growth in research postgraduates at Hong Kong&#x27;s publicly funded universities, 2013/14 to 2022/23&lt;a class=&quot;cit&quot; href=&quot;#s8-2&quot;&gt;2&lt;/a&gt;&lt;a class=&quot;cit&quot; href=&quot;#s8-4&quot;&gt;4&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;36&quot; data-post=&quot;h&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;36h&lt;/b&gt;
         &lt;span&gt;A month, on average: the cap on teaching-assistant duties every full-time research student at HKUST can be assigned&lt;a class=&quot;cit&quot; href=&quot;#s8-9&quot;&gt;9&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;6&quot; data-post=&quot;h&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;6h&lt;/b&gt;
         &lt;span&gt;A week, at most, recommended for teaching by UKRI-funded PhD students in the UK &amp;mdash; and it must never be compulsory&lt;a class=&quot;cit&quot; href=&quot;#s8-10&quot;&gt;10&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;35&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;35%&lt;/b&gt;
         &lt;span&gt;Of UK academic staff on teaching-only contracts, up from 26% a decade earlier&lt;a class=&quot;cit&quot; href=&quot;#s8-12&quot;&gt;12&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;ONE&quot;&gt;Two systems, two staffing curves&lt;/h4&gt;
+&lt;h2 data-n=&quot;ONE&quot;&gt;Two systems, two staffing curves&lt;/h2&gt;
 
 &lt;p&gt;Start with the numbers, because they are more interesting than the folklore on either side.&lt;/p&gt;
 
@@ -236,7 +236,7 @@
 
 &lt;p&gt;These two series are not like for like. The Hong Kong figure deliberately excludes staff paid from other sources, and the UK figure is a headcount that includes part-time staff. I would not put them on the same chart. But the direction of travel is clear in each, and the directions are different: one system held its core academic staff nearly steady and grew its research students; the other grew its academic staff, and grew them disproportionately into teaching.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;TWO&quot;&gt;How the department I trained in actually ran&lt;/h4&gt;
+&lt;h2 data-n=&quot;TWO&quot;&gt;How the department I trained in actually ran&lt;/h2&gt;
 
 &lt;p&gt;The mechanism behind the Hong Kong curve is not a secret. It is in the universities&#x27; own rules.&lt;/p&gt;
 
@@ -246,7 +246,7 @@
 
 &lt;div class=&quot;myth-pull&quot;&gt;The question is not whether PhD students should teach. It is whether teaching capacity is something a department can plan.&lt;/div&gt;
 
-&lt;h4 data-n=&quot;THREE&quot;&gt;Why the Hong Kong design flexes&lt;/h4&gt;
+&lt;h2 data-n=&quot;THREE&quot;&gt;Why the Hong Kong design flexes&lt;/h2&gt;
 
 &lt;p&gt;There are two features that make it work, and only one of them is about PhD students.&lt;/p&gt;
 
@@ -258,7 +258,7 @@
 
 &lt;p&gt;The government frames those decisions as research and talent policy, and I take it at its word. But the effect inside a department is the one I saw: more funded research students means more competition for each place, which in my experience means stronger students, and those students also carry part of the teaching. The same investment buys research capacity and teaching capacity at once.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FOUR&quot;&gt;Is this just the North American model?&lt;/h4&gt;
+&lt;h2 data-n=&quot;FOUR&quot;&gt;Is this just the North American model?&lt;/h2&gt;
 
 &lt;p&gt;Largely, yes &amp;mdash; with two differences that matter.&lt;/p&gt;
 
@@ -303,7 +303,7 @@
     &lt;/table&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;FIVE&quot;&gt;The British design, and what it does to a department&lt;/h4&gt;
+&lt;h2 data-n=&quot;FIVE&quot;&gt;The British design, and what it does to a department&lt;/h2&gt;
 
 &lt;p&gt;I want to be careful here, because UK PhD students do a great deal of teaching, and many of them do it very well. The difference is not whether they teach. It is the terms on which they do it.&lt;/p&gt;
 
@@ -319,7 +319,7 @@
 
 &lt;p&gt;Put the two designs next to each other and the contrast is about where the flexibility sits. In Hong Kong, it sits in a research-student cohort that turns over every few years and that the department wants to grow anyway, because those students do the research. In the UK, it sits in the employment contracts of permanent staff, and the only levers are hiring and redundancy. The academics squeezed in the middle are the ones whose research time disappears first.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SIX&quot;&gt;What the Hong Kong design costs, and who pays&lt;/h4&gt;
+&lt;h2 data-n=&quot;SIX&quot;&gt;What the Hong Kong design costs, and who pays&lt;/h2&gt;
 
 &lt;p&gt;It would be dishonest to present this as free. It is not, and the students pay most of the price.&lt;/p&gt;
 
@@ -330,7 +330,7 @@
     &lt;li&gt;&lt;strong&gt;It does not travel on its own.&lt;/strong&gt; The Hong Kong design rests on planned student numbers and generous public funding for research students. Lift the teaching duty out of that setting and drop it into a market-driven system with stretched budgets, and you get the cheap-labour version, not the good one.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4 data-n=&quot;SEVEN&quot;&gt;What I would change&lt;/h4&gt;
+&lt;h2 data-n=&quot;SEVEN&quot;&gt;What I would change&lt;/h2&gt;
 
 &lt;p&gt;Not the whole system, and not overnight. But the UK is already edging towards the Hong Kong and North American designs, unevenly and without much of a plan. Bristol has advertised a four-year scholarship with up to 250 hours of paid teaching a year; Manchester&#x27;s teaching associate scholarships combine salary and stipend, and some run for nearly six years; Kent expects 200 hours a year.&lt;a class=&quot;cit&quot; href=&quot;#s8-11&quot;&gt;11&lt;/a&gt; The question is whether this becomes a considered model or a quiet cost-cutting exercise. Four things would decide it.&lt;/p&gt;
 
@@ -343,14 +343,14 @@
 
 &lt;p&gt;None of this needs anyone to be blamed. It needs departments to be able to plan their teaching around a cohort that also does their research, which is what the best systems I have worked in already do.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;EIGHT&quot;&gt;What I am not claiming&lt;/h4&gt;
+&lt;h2 data-n=&quot;EIGHT&quot;&gt;What I am not claiming&lt;/h2&gt;
 
 &lt;p&gt;I am not claiming that Hong Kong&#x27;s universities are better than Britain&#x27;s at everything, or that their academics work less hard. I am not claiming that UK PhD students do not teach &amp;mdash; many do, often superbly. I am not claiming that the teaching-assistant model is fair to students by default; it is fair only when it is capped, paid or properly funded, and given time. And I am not claiming that the staffing figures for the two systems measure the same thing; they do not, and I have said where they differ.&lt;/p&gt;
 
 &lt;p&gt;What I am claiming is narrower. Who carries the routine teaching work is a design choice. Hong Kong, the United States and Canada give part of it to research students as part of how they fund them. The UK, for the students it funds through UKRI, has chosen not to, and has put that work on permanent staff instead. That choice decides how much research time academics have, and how a university copes when its student numbers fall.&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s8-1&quot;&gt;University Grants Committee, &lt;cite&gt;Annual Report 2012&amp;ndash;13: Figures and Statistics&lt;/cite&gt;. Academic and research staff in academic departments of UGC-funded institutions with salaries wholly funded from general funds (headcount): senior academic staff 1,758 and 1,837, junior academic staff 3,076 and 3,257, in 2011/12 and 2012/13. &lt;a href=&quot;https://www.ugc.edu.hk/doc/eng/ugc/publication/report/AnnualRpt1213/11.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ugc.edu.hk&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s8-2&quot;&gt;University Grants Committee, &lt;cite&gt;Annual Report 2013&amp;ndash;14: Figures and Statistics&lt;/cite&gt;. 2013/14: total student enrolment 95,456, of which research postgraduates 7,014; senior academic staff 1,884, junior academic staff 3,227. &lt;a href=&quot;https://www.ugc.edu.hk/doc/eng/ugc/publication/report/AnnualRpt1314/12.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;ugc.edu.hk&lt;/a&gt;&lt;/li&gt;
@@ -393,28 +393,28 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;0.42&quot; data-dec=&quot;2&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;0.42&lt;/b&gt;
         &lt;span&gt;Validity of the &lt;em&gt;structured&lt;/em&gt; interview for predicting job performance &amp;mdash; the best single predictor there is. Unstructured: 0.19&lt;a class=&quot;cit&quot; href=&quot;#s7-1&quot;&gt;1&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;20&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;20%&lt;/b&gt;
         &lt;span&gt;Of candidates whose technical-interview scores were consistent across their own interviews. The other four in five were all over the place&lt;a class=&quot;cit&quot; href=&quot;#s7-2&quot;&gt;2&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;61.5&quot; data-dec=&quot;1&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;61.5%&lt;/b&gt;
         &lt;span&gt;Failed a whiteboard problem while being watched, against 36.3% who solved the same problem alone&lt;a class=&quot;cit&quot; href=&quot;#s7-3&quot;&gt;3&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;60&quot; data-post=&quot;s&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;60s&lt;/b&gt;
         &lt;span&gt;Under a minute of exposure is enough for a listener to adapt to an unfamiliar foreign accent &amp;mdash; in a lab, on an easy task&lt;a class=&quot;cit&quot; href=&quot;#s7-4&quot;&gt;4&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;4&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;4&lt;/b&gt;
         &lt;span&gt;Interviews were enough for Google to reach about 86% confidence in a hire. The fifth added under 1%&lt;a class=&quot;cit&quot; href=&quot;#s7-5&quot;&gt;5&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;ONE&quot;&gt;You have to prepare for all of it, including the part you find boring&lt;/h4&gt;
+&lt;h2 data-n=&quot;ONE&quot;&gt;You have to prepare for all of it, including the part you find boring&lt;/h2&gt;
 
 &lt;p&gt;The first thing is the thing everyone says, so I will say it quickly and then say the part that gets left off.&lt;/p&gt;
 
@@ -472,7 +472,7 @@
 
 &lt;p&gt;One footnote for the anxious. The evidence says a good interview is worth taking seriously: in the 2022 re-analysis of the personnel-selection literature, the &lt;strong&gt;structured interview came out at 0.42&lt;/strong&gt;, ahead of cognitive-ability tests at 0.31, making it the strongest single predictor of job performance we have measured. The &lt;strong&gt;unstructured&lt;/strong&gt; interview &amp;mdash; the one where somebody chats to you and forms an impression &amp;mdash; came out at &lt;strong&gt;0.19&lt;/strong&gt;.&lt;a class=&quot;cit&quot; href=&quot;#s7-1&quot;&gt;1&lt;/a&gt; That gap is the whole subject of the next two sections.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;TWO&quot;&gt;The good ones have done their homework, and you can tell in ninety seconds&lt;/h4&gt;
+&lt;h2 data-n=&quot;TWO&quot;&gt;The good ones have done their homework, and you can tell in ninety seconds&lt;/h2&gt;
 
 &lt;p&gt;The best interviews I have ever sat have one thing in common: the interviewer had read something before walking in.&lt;/p&gt;
 
@@ -480,7 +480,7 @@
 
 &lt;p&gt;An hour like that is a pleasure even when you do not get the job, because you learn something about your own work from the questions. And it tells you something about the company that no careers page will: these are people who prepare before they meet you. That is a fair prediction of what a design review will feel like once you are inside.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;THREE&quot;&gt;And then there is the other end&lt;/h4&gt;
+&lt;h2 data-n=&quot;THREE&quot;&gt;And then there is the other end&lt;/h2&gt;
 
 &lt;p&gt;I once sat an interview in which every question I was asked was a request to &lt;em&gt;define&lt;/em&gt; a concept that appeared in the first three lines of my CV.&lt;/p&gt;
 
@@ -494,7 +494,7 @@
 
 &lt;p&gt;There is one more thing worth knowing about the unprepared interviewer, and it is less comfortable than it sounds. When Barrick, Swider and Stewart followed structured interviews from the small talk onwards, the evaluation formed during &lt;strong&gt;rapport building &amp;mdash; before the interview proper had started&lt;/strong&gt; &amp;mdash; predicted the interviewer&#x27;s final rating, ratings by a &lt;em&gt;different&lt;/em&gt; interviewer later in the process, and whether an offer was made at all.&lt;a class=&quot;cit&quot; href=&quot;#s7-7&quot;&gt;7&lt;/a&gt; The first ninety seconds are not a warm-up. They are being scored, whether or not anybody intends to score them. Hold that thought; it comes back.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FOUR&quot;&gt;You are selecting them, and this is not a consolation prize&lt;/h4&gt;
+&lt;h2 data-n=&quot;FOUR&quot;&gt;You are selecting them, and this is not a consolation prize&lt;/h2&gt;
 
 &lt;p&gt;Every student I have said this to has smiled politely and not believed me, so let me put the evidence next to it.&lt;/p&gt;
 
@@ -504,7 +504,7 @@
 
 &lt;p&gt;The practical version, for students: go in with six real questions. Ask what the last technical disagreement on the team was and how it was resolved. Ask what happens when a project is not working &amp;mdash; who decides, and how quickly. Ask what fraction of the team&#x27;s work reaches users, or publication, or production. Ask what they wish they had known before joining. Then &lt;em&gt;listen to the shape of the answer&lt;/em&gt;, because a team with a healthy answer gives it immediately and a team without one reaches for the careers page.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FIVE&quot;&gt;The question I never heard&lt;/h4&gt;
+&lt;h2 data-n=&quot;FIVE&quot;&gt;The question I never heard&lt;/h2&gt;
 
 &lt;p&gt;Now the part I have not written down before.&lt;/p&gt;
 
@@ -520,7 +520,7 @@
 
 &lt;p&gt;And before anyone concludes this is a video-call problem: the second one was &lt;strong&gt;face to face&lt;/strong&gt;, in a room, no technology involved at all. Same outcome.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SIX&quot;&gt;What the evidence says about that hour, including the parts I do not like&lt;/h4&gt;
+&lt;h2 data-n=&quot;SIX&quot;&gt;What the evidence says about that hour, including the parts I do not like&lt;/h2&gt;
 
 &lt;p&gt;The single most useful thing I have read on this is not about interviews at all. It is a finding in speech perception: &lt;strong&gt;intelligibility is a property of the speaker, the listener and the channel together &amp;mdash; not of any one of them.&lt;/strong&gt; Bent and Bradlow showed that a non-native talker can be &lt;em&gt;as intelligible as a native talker&lt;/em&gt; to a listener who shares their language background, while being much harder work for someone who does not.&lt;a class=&quot;cit&quot; href=&quot;#s7-9&quot;&gt;9&lt;/a&gt; There is no fixed quantity called &amp;ldquo;how clearly this person speaks&amp;rdquo;. There is only a pairing, and the pairing has a value.&lt;/p&gt;
 
@@ -540,7 +540,7 @@
 
 &lt;p&gt;I should also say the obvious symmetrical thing, and mean it. &lt;strong&gt;I have an accent.&lt;/strong&gt; Somewhere out there is a candidate, or a student in the third row of my lecture theatre, who has spent an hour with me and understood rather less of it than they let on. The mechanism does not care who is inconvenienced by it. Nothing in this entry is a complaint about how anyone speaks &amp;mdash; the two interviewers were, for all I know, excellent engineers speaking perfectly good English, and the failure was in a room that had no way to notice a failure was happening.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SEVEN&quot;&gt;The part with no appeal&lt;/h4&gt;
+&lt;h2 data-n=&quot;SEVEN&quot;&gt;The part with no appeal&lt;/h2&gt;
 
 &lt;p&gt;What makes this the worst experience I have had in hiring is not the outcome. It is that there is nowhere to put it.&lt;/p&gt;
 
@@ -554,7 +554,7 @@
 
 &lt;p&gt;So you accept it and you move on. That is what I did, twice. But I would like to stop pretending it is the candidate&#x27;s problem to solve, because it is trivially cheap for the company to solve and impossible for the candidate to.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;EIGHT&quot;&gt;What I would fix, and what it would cost&lt;/h4&gt;
+&lt;h2 data-n=&quot;EIGHT&quot;&gt;What I would fix, and what it would cost&lt;/h2&gt;
 
 &lt;p&gt;Everything on this list is cheaper than one wasted interview slot. I have adopted the first five in my own group.&lt;/p&gt;
 
@@ -568,7 +568,7 @@
     &lt;li&gt;&lt;strong&gt;Open a process-complaint channel that cannot touch the hiring decision.&lt;/strong&gt; Different owner, no route back to the panel, closed after the decision is final. Most companies will never use it. The ones with a broken loop will find out they have one, which is the only way they ever will.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4 data-n=&quot;NINE&quot;&gt;For students: the preparation nobody sets you&lt;/h4&gt;
+&lt;h2 data-n=&quot;NINE&quot;&gt;For students: the preparation nobody sets you&lt;/h2&gt;
 
 &lt;p&gt;The technical preparation is well covered elsewhere and the table in section one is my version of it. This section is the rest &amp;mdash; the things I have watched cost good people offers.&lt;/p&gt;
 
@@ -583,7 +583,7 @@
     &lt;li&gt;&lt;strong&gt;Expect to bomb some.&lt;/strong&gt; Four in five candidates are inconsistent across their own interviews.&lt;a class=&quot;cit&quot; href=&quot;#s7-2&quot;&gt;2&lt;/a&gt; A rejection is one noisy sample of you, taken by people who had an hour. It is information, but it is not a verdict, and the sample size is one.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4 data-n=&quot;TEN&quot;&gt;What I am not claiming&lt;/h4&gt;
+&lt;h2 data-n=&quot;TEN&quot;&gt;What I am not claiming&lt;/h2&gt;
 
 &lt;ul&gt;
     &lt;li&gt;&lt;strong&gt;Two interviews is not data.&lt;/strong&gt; It is an anecdote with a mechanism attached. I have cited the mechanism because the mechanism is well evidenced; my own two cases are not evidence of how common it is, and I do not know how common it is. Nobody does, because there is no way for it to be reported.&lt;/li&gt;
@@ -598,7 +598,7 @@
 &lt;p&gt;And if you have had the version of this I have described &amp;mdash; the interview where you walked out knowing the assessment had measured something other than you, and there was nobody to tell &amp;mdash; I would genuinely like to hear it: &lt;a href=&quot;mailto:shoaib.jameel@gmail.com&quot;&gt;shoaib.jameel@gmail.com&lt;/a&gt;. Not to name companies. To find out whether the thing I think happened twice to me happens quietly to a great many people.&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s7-1&quot;&gt;Paul R. Sackett, Charlene Zhang, Christopher M. Berry and Filip Lievens, &lt;cite&gt;Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range&lt;/cite&gt;, &lt;cite&gt;Journal of Applied Psychology&lt;/cite&gt; 107, 2022, pp. 2040&amp;ndash;2068; doi:10.1037/apl0000994. Structured interviews 0.42, job knowledge tests 0.40, work sample tests 0.33, general cognitive ability 0.31, unstructured interviews 0.19. The re-analysis corrects what the authors argue was systematic overcorrection for range restriction in earlier meta-analyses, and re-ranks structured interviews above cognitive ability. &lt;a href=&quot;https://doi.org/10.1037/apl0000994&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;doi.org&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance-new-research-says-its-time-to-think-again/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;SIOP summary of the coefficients&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://pubmed.ncbi.nlm.nih.gov/34968080/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;PubMed&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s7-2&quot;&gt;Aline Lerner, &lt;cite&gt;With more data, technical interview performance proves to be arbitrary&lt;/cite&gt;, interviewing.io blog, updating a February 2016 analysis. Over a thousand anonymous technical interviews; interviewers rate technical ability 1&amp;ndash;4; roughly 20% of interviewees were consistent across their own interviews, down from 25% in the earlier analysis, with many candidates scoring both a 4 and a 2, and some both a 4 and a 1. This is a company&#x27;s analysis of its own platform data rather than peer-reviewed work, and the population is self-selected. &lt;a href=&quot;https://interviewing.io/blog/after-a-lot-more-data-technical-interview-performance-really-is-kind-of-arbitrary&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;interviewing.io&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://interviewing.io/blog/technical-interview-performance-is-kind-of-arbitrary-heres-the-data&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;the 2016 original&lt;/a&gt;&lt;/li&gt;
@@ -606,7 +606,7 @@
         &lt;li id=&quot;s7-4&quot;&gt;Constance M. Clarke and Merrill F. Garrett, &lt;cite&gt;Rapid adaptation to foreign-accented English&lt;/cite&gt;, &lt;cite&gt;The Journal of the Acoustical Society of America&lt;/cite&gt; 116(6), 2004, pp. 3647&amp;ndash;3658. Processing of foreign-accented speech is initially slower than native speech, but the deficit is overcome after less than one minute of exposure to a talker, demonstrated for both Spanish- and Chinese-accented English. The task was cross-modal word matching under laboratory conditions, which is why I am careful in the text not to claim the same speed under interview conditions. &lt;a href=&quot;https://pubmed.ncbi.nlm.nih.gov/15658715/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;PubMed&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s7-5&quot;&gt;Laszlo Bock, &lt;cite&gt;Work Rules! Insights from Inside Google That Will Transform How You Live and Lead&lt;/cite&gt;, Twelve, 2015. Google staffing analyst Todd Carlisle&#x27;s analysis found four interviewers sufficient to predict a hiring decision with about 86% confidence, with each additional interview adding under one percentage point &amp;mdash; the origin of Google&#x27;s &amp;ldquo;rule of four&amp;rdquo;. The underlying analysis is internal to Google and has not been published as a peer-reviewed study; it is reported in Bock&#x27;s book and widely summarised since. &lt;a href=&quot;https://knowledge.wharton.upenn.edu/article/open-sourcing-googles-hr-secrets/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Knowledge at Wharton&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://web.archive.org/web/20250623045657/https://rework.withgoogle.com/en/guides/hiring-use-structured-interviewing&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Google re:Work on structured interviewing (archived copy)&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s7-6&quot;&gt;Adam Bryant, &lt;cite&gt;In Head-Hunting, Big Data May Not Be Such a Big Deal&lt;/cite&gt;, Corner Office, &lt;cite&gt;The New York Times&lt;/cite&gt;, June 2013, interviewing Laszlo Bock, then Senior Vice President of People Operations at Google: &amp;ldquo;On the hiring side, we found that brainteasers are a complete waste of time&amp;hellip; They don&#x27;t predict anything.&amp;rdquo; Bock also describes Google&#x27;s finding, from tens of thousands of interviews, of no relationship between individual interviewers&#x27; judgements and how candidates subsequently performed, and the move to structured behavioural interviewing with a consistent rubric. &lt;a href=&quot;https://www.nytimes.com/2013/06/20/business/in-head-hunting-big-data-may-not-be-such-a-big-deal.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;nytimes.com&lt;/a&gt;&lt;/li&gt;
-        &lt;li id=&quot;s7-7&quot;&gt;Murray R. Barrick, Brian W. Swider and Greg L. Stewart, &lt;cite&gt;Initial evaluations in the interview: Relationships with subsequent interviewer evaluations and employment offers&lt;/cite&gt;, &lt;cite&gt;Journal of Applied Psychology&lt;/cite&gt; 95(6), 2010, pp. 1163&amp;ndash;1172. Evaluations formed during the rapport-building stage, before the structured interview proper, predicted end-of-interview ratings, ratings from a separate later interviewer, and actual internship offers. &lt;a href=&quot;https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1991946&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;SSRN&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://homepages.se.edu/cvonbergen/files/2012/12/Initial-Evaluations-in-the-Interview_Relationships-with-Subsequent-Interviewer-Evaluations-and-Employment-Offers.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;full text (PDF)&lt;/a&gt;&lt;/li&gt;
+        &lt;li id=&quot;s7-7&quot;&gt;Murray R. Barrick, Brian W. Swider and Greg L. Stewart, &lt;cite&gt;Initial evaluations in the interview: Relationships with subsequent interviewer evaluations and employment offers&lt;/cite&gt;, &lt;cite&gt;Journal of Applied Psychology&lt;/cite&gt; 95(6), 2010, pp. 1163&amp;ndash;1172. Evaluations formed during the rapport-building stage, before the structured interview proper, predicted end-of-interview ratings, ratings from a separate later interviewer, and actual internship offers. &lt;a href=&quot;https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1991946&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;SSRN&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://web.archive.org/web/20240215012827/http://homepages.se.edu/cvonbergen/files/2012/12/Initial-Evaluations-in-the-Interview_Relationships-with-Subsequent-Interviewer-Evaluations-and-Employment-Offers.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;full text (PDF)&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s7-8&quot;&gt;Derek S. Chapman, Krista L. Uggerslev, Sarah A. Carroll, Kelly A. Piasentin and David A. Jones, &lt;cite&gt;Applicant attraction to organizations and job choice: A meta-analytic review of the correlates of recruiting outcomes&lt;/cite&gt;, &lt;cite&gt;Journal of Applied Psychology&lt;/cite&gt; 90(5), 2005, pp. 928&amp;ndash;944. 667 coefficients from 71 studies; attraction and job-choice outcomes were predicted by job and organisational characteristics, recruiter behaviours, perceptions of the recruiting process, perceived fit and hiring expectancies &amp;mdash; but not by recruiter demographics or perceived alternatives. &lt;a href=&quot;https://doi.org/10.1037/0021-9010.90.5.928&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;doi.org&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s7-9&quot;&gt;Tessa Bent and Ann R. Bradlow, &lt;cite&gt;The interlanguage speech intelligibility benefit&lt;/cite&gt;, &lt;cite&gt;The Journal of the Acoustical Society of America&lt;/cite&gt; 114(3), 2003, pp. 1600&amp;ndash;1610. Speech from a relatively high-proficiency non-native talker was as intelligible to listeners from the same native-language background as speech from a native talker &amp;mdash; the &amp;ldquo;matched interlanguage speech intelligibility benefit&amp;rdquo;. Intelligibility is therefore a property of the talker&amp;ndash;listener pairing, not of the talker alone. &lt;a href=&quot;https://pubs.aip.org/asa/jasa/article/114/3/1600/547836/The-interlanguage-speech-intelligibility-benefit&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;pubs.aip.org&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s7-10&quot;&gt;Eryn J. Newman and Norbert Schwarz, &lt;cite&gt;Good Sound, Good Research: How Audio Quality Influences Perceptions of the Research and Researcher&lt;/cite&gt;, &lt;cite&gt;Science Communication&lt;/cite&gt; 40(2), 2018. Identical conference talks (experiment 1) and radio interviews (experiment 2) were presented in high or low audio quality; with lower audio quality, the same research was judged less important, the researcher less intelligent and less likeable. &lt;a href=&quot;https://journals.sagepub.com/doi/abs/10.1177/1075547018759345&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;journals.sagepub.com&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://today.usc.edu/why-we-believe-something-audio-sound-quality/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;USC summary&lt;/a&gt;&lt;/li&gt;
@@ -639,24 +639,24 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;7&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;7&lt;/b&gt;
         &lt;span&gt;Prime ministers in ten years. The current one was elected by nobody outside the Parliamentary Labour Party&lt;a class=&quot;cit&quot; href=&quot;#s6-8&quot;&gt;8&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;275046&quot; data-pre=&quot;&amp;pound;&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;&amp;pound;275,046&lt;/b&gt;
         &lt;span&gt;Estimated public cost of yesterday&amp;rsquo;s by-election, on the most-cited estimate&lt;a class=&quot;cit&quot; href=&quot;#s6-6&quot;&gt;6&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;1014&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;1014&lt;/b&gt;
         &lt;span&gt;Extra votes Nigel Farage won compared with 2024 &amp;mdash; on a field the major parties boycotted&lt;a class=&quot;cit&quot; href=&quot;#s6-1&quot;&gt;1&lt;/a&gt;&lt;a class=&quot;cit&quot; href=&quot;#s6-7&quot;&gt;7&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;4&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;4&lt;/b&gt;
         &lt;span&gt;Consecutive times a neighbourhood inside this constituency has ranked the most deprived in England&lt;a class=&quot;cit&quot; href=&quot;#s6-9&quot;&gt;9&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;ONE&quot;&gt;What actually happened&lt;/h4&gt;
+&lt;h2 data-n=&quot;ONE&quot;&gt;What actually happened&lt;/h2&gt;
 
 &lt;p&gt;Clacton voted on Thursday 13 August 2026. The result was declared shortly after six on Friday morning.&lt;a class=&quot;cit&quot; href=&quot;#s6-1&quot;&gt;1&lt;/a&gt;&lt;/p&gt;
 
@@ -686,7 +686,7 @@
 
 &lt;div class=&quot;myth-pull&quot;&gt;A man asked his constituents a question he already knew the answer to. Around 44,400 of them declined to answer it at all.&lt;/div&gt;
 
-&lt;h4 data-n=&quot;TWO&quot;&gt;What it cost, and what it bought&lt;/h4&gt;
+&lt;h2 data-n=&quot;TWO&quot;&gt;What it cost, and what it bought&lt;/h2&gt;
 
 &lt;p&gt;Nobody publishes a definitive by-election invoice in advance. The returning officer&amp;rsquo;s costs are met from public funds, and estimates for Clacton clustered around &amp;ldquo;at least &amp;pound;200,000&amp;rdquo;, with the most-quoted single figure being &amp;pound;275,046 &amp;mdash; the confirmed cost of the 2014 Clacton by-election uprated for inflation. The UK average is put at roughly &amp;pound;323,254.&lt;a class=&quot;cit&quot; href=&quot;#s6-6&quot;&gt;6&lt;/a&gt; Call it a quarter of a million pounds, and understand that the precise number will be published later and will not change the argument.&lt;/p&gt;
 
@@ -700,7 +700,7 @@
 
 &lt;p&gt;My objection is narrower and I think it survives. If you genuinely believe the electorate should judge you, the judgement is worth having only if it is a real contest, and this one was not: the four parties who might have made it one declined, so the referendum on Farage&amp;rsquo;s conduct was held against a man in a bin costume. And it does not resolve anything. The Commissioner is not asking whether Clacton forgives him. The Commissioner is asking whether a declaration rule was broken, which is a question of fact about a form, and no number of votes in Essex answers it. A by-election cannot acquit you of paperwork.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;THREE&quot;&gt;What is alleged, and what is established&lt;/h4&gt;
+&lt;h2 data-n=&quot;THREE&quot;&gt;What is alleged, and what is established&lt;/h2&gt;
 
 &lt;p&gt;I am going to separate these two carefully, because the loose version does nobody any good.&lt;/p&gt;
 
@@ -712,7 +712,7 @@
 
 &lt;p&gt;That is the fair picture: one closed case of sloppiness at scale, and one open case that is serious and undecided.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FOUR&quot;&gt;The other way to take power&lt;/h4&gt;
+&lt;h2 data-n=&quot;FOUR&quot;&gt;The other way to take power&lt;/h2&gt;
 
 &lt;p&gt;Now the thing I actually want to argue, which is not really about Farage at all.&lt;/p&gt;
 
@@ -728,7 +728,7 @@
 
 &lt;p&gt;This is what people are reaching for when they say politicians no longer care about them, and they are reaching badly, which is why they get told they are being unfair. The complaint is not that anyone broke the rules. It is that the machinery has arrived at a state where the formal moment of public consent and the actual transfer of power have quietly come apart &amp;mdash; and where a genuine election, the real thing, with counts and returning officers and a 90&amp;nbsp;cm ballot paper, can be convened as a procedural instrument to serve one man&amp;rsquo;s position. Both halves are legal. Neither half is a democracy behaving well.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FIVE&quot;&gt;Jaywick&lt;/h4&gt;
+&lt;h2 data-n=&quot;FIVE&quot;&gt;Jaywick&lt;/h2&gt;
 
 &lt;p&gt;Inside the Clacton constituency, past the pier, there is a neighbourhood called Jaywick &amp;mdash; the Brooklands estate and the Jaywick Sands promenade, much of it a former holiday park that people ended up living in permanently.&lt;/p&gt;
 
@@ -740,7 +740,7 @@
 
 &lt;p&gt;And the man who represents it has, since July 2024, been criticised for one of the weakest voting attendance records in the Commons &amp;mdash; monitors have logged long unbroken runs of absences, including a stretch of 77 consecutive divisions missed &amp;mdash; and for holding no in-person constituency surgeries. Different trackers give different totals depending on the window and the definition, so take the precise figure with care; the direction is not in dispute.&lt;a class=&quot;cit&quot; href=&quot;#s6-11&quot;&gt;11&lt;/a&gt;&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SIX&quot;&gt;The audacity argument&lt;/h4&gt;
+&lt;h2 data-n=&quot;SIX&quot;&gt;The audacity argument&lt;/h2&gt;
 
 &lt;p&gt;Here is the argument I hear most often from people who feel the way I do about the last decade, and which I have some sympathy with even though I think it is wrong: what Britain lacks is nerve. Someone who will stand in front of the country and say the hard thing about the boats, about immigration, about how fast this place has changed &amp;mdash; and not flinch. Someone with Trump&amp;rsquo;s audacity, whatever you think of Trump.&lt;/p&gt;
 
@@ -759,7 +759,7 @@
 
 &lt;p&gt;There is also a harder thing to say to anyone who wants a British Trump specifically. The reason Britain has had seven prime ministers in ten years is that our system removes leaders who lose their party&amp;rsquo;s confidence, quickly and without ceremony. That is the same instability people are furious about. It is also the only reason a British leader cannot ignore a rule and dare anyone to stop him. You cannot have the disposal mechanism and the strongman; they are the same lever pointing in opposite directions. Wishing for one is wishing away the other.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SEVEN&quot;&gt;What the anger is actually about&lt;/h4&gt;
+&lt;h2 data-n=&quot;SEVEN&quot;&gt;What the anger is actually about&lt;/h2&gt;
 
 &lt;p&gt;I arrived in this country in 2015, to a postdoctoral post at Cardiff. Eleven years. I remember thinking that things here basically worked, in an unglamorous way, and that this was underrated. I do not think that now, and I have spent some time trying to work out whether that is Britain changing or me ageing.&lt;/p&gt;
 
@@ -776,7 +776,7 @@
 
 &lt;p&gt;Meanwhile the polling shows the thing nobody expected. Reform is not surging; it is roughly where the other two are and, on some measures, sliding. Mid-August 2026 has Labour 24&amp;ndash;28%, Reform 22&amp;ndash;25%, the Conservatives 20&amp;ndash;21%; the YouGov reading of 9&amp;ndash;10 August put Reform on 22%, its joint-lowest since that series restarted in January 2025.&lt;a class=&quot;cit&quot; href=&quot;#s6-17&quot;&gt;17&lt;/a&gt; Three parties inside six points of each other, and none of them above 28%. That is not a country realigning behind an insurgent. That is a country that has withdrawn its confidence from everybody, which is a more dangerous condition and a much harder one to fix.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;WHAT I THINK&quot;&gt;The bin was the argument&lt;/h4&gt;
+&lt;h2 data-n=&quot;WHAT I THINK&quot;&gt;The bin was the argument&lt;/h2&gt;
 
 &lt;p&gt;Count Binface took 9,455 votes and 26.93% &amp;mdash; his best result in any parliamentary election, and about one in four of everyone who turned out.&lt;a class=&quot;cit&quot; href=&quot;#s6-1&quot;&gt;1&lt;/a&gt; He was second. The story went round the world.&lt;/p&gt;
 
@@ -793,7 +793,7 @@
 &lt;p&gt;I would rather be corrected on any of this than agreed with lazily. Everything above is sourced; if a number is wrong, tell me which one.&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s6-1&quot;&gt;Result, turnout, electorate, candidate list, deposits, ballot-paper length, the major-party boycott, and Farage&amp;rsquo;s non-attendance at the count with the Essex Police response: &lt;cite&gt;2026 Clacton by-election&lt;/cite&gt;, Wikipedia (compiled from the returning officer&amp;rsquo;s declaration), and the official declaration published by the UK Parliament election results service. Poll 13 August 2026; declaration shortly after 06:00 BST on 14 August. Electorate 79,785; Farage 22,239 (63.34%); Binface 9,455 (26.93%); majority 12,784; reported turnout 44.4%. &lt;strong&gt;One discrepancy worth stating rather than smoothing over:&lt;/strong&gt; the 34 candidates&amp;rsquo; votes sum to exactly 35,111, and 35,111 of an electorate of 79,785 is 44.01%, not 44.4%. The most likely reconciliation is that 35,111 is the &lt;em&gt;valid&lt;/em&gt; vote while the reported turnout includes rejected ballots &amp;mdash; which would imply roughly 300 spoiled papers, entirely plausible on a 90&amp;nbsp;cm ballot listing 34 names. I have used the reported 44.4% for turnout and 35,111 for the vote totals, and every share in the table above is computed against 35,111. If the returning officer&amp;rsquo;s figures show otherwise I will correct this. &lt;a href=&quot;https://en.wikipedia.org/wiki/2026_Clacton_by-election&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;en.wikipedia.org&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://electionresults.parliament.uk/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;electionresults.parliament.uk&lt;/a&gt;. Contemporaneous reporting: &lt;a href=&quot;https://www.yahoo.com/news/politics/articles/clacton-election-result-full-farage-065056044.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&amp;ldquo;Clacton by-election result in full&amp;rdquo;&lt;/a&gt; and CNN, &lt;cite&gt;Nigel Farage wins election in which his main rival was a trash can&lt;/cite&gt;, 14 August 2026.&lt;/li&gt;
         &lt;li id=&quot;s6-2&quot;&gt;Al Jazeera, &lt;cite&gt;Why has UK Reform&amp;rsquo;s Nigel Farage resigned as MP? What happens next?&lt;/cite&gt;, 8 July 2026, and &lt;cite&gt;Clacton by-election: Farage may win the town, but can he win the country?&lt;/cite&gt;, 12 August 2026 &amp;mdash; source of the resignation date, the &amp;ldquo;establishment smear&amp;rdquo; framing, and the observation that a later suspension could still trigger a recall petition and a further by-election. &lt;a href=&quot;https://www.aljazeera.com/news/2026/7/8/why-has-uk-reforms-nigel-farage-resigned-as-mp-what-happens-next&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;aljazeera.com&lt;/a&gt;&lt;/li&gt;
@@ -833,24 +833,24 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;1994&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;1994&lt;/b&gt;
         &lt;span&gt;Pinkerton publishes WebCrawler &amp;mdash; the Web&amp;rsquo;s first comprehensive full-text search engine&lt;a class=&quot;cit&quot; href=&quot;#s5-1&quot;&gt;1&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;287&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;287&lt;/b&gt;
         &lt;span&gt;Submissions to ECIR 2013, Moscow, where I made the claim&lt;a class=&quot;cit&quot; href=&quot;#s5-8&quot;&gt;8&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;30&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;+&lt;/b&gt;
+        &lt;b&gt;30%+&lt;/b&gt;
         &lt;span&gt;Accuracy drop in frontier LLMs from reordering premises that do not change the problem&lt;a class=&quot;cit&quot; href=&quot;#s5-16&quot;&gt;16&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;7&quot;&gt;0&lt;/span&gt;/18&lt;/b&gt;
+        &lt;b&gt;7/18&lt;/b&gt;
         &lt;span&gt;Neural recommender papers from top venues that could be reproduced with reasonable effort&lt;a class=&quot;cit&quot; href=&quot;#s5-19&quot;&gt;19&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;ONE&quot;&gt;A thesis that was not about mathematics&lt;/h4&gt;
+&lt;h2 data-n=&quot;ONE&quot;&gt;A thesis that was not about mathematics&lt;/h2&gt;
 
 &lt;p&gt;I was an undergraduate at Sikkim Manipal Institute of Technology, in my penultimate year, when I read Brian Pinkerton&amp;rsquo;s work on WebCrawler. Not a textbook, not a course &amp;mdash; a dissertation, downloaded and read the way you read something nobody assigned you.&lt;/p&gt;
 
@@ -862,7 +862,7 @@
 
 &lt;p&gt;So I built one. Between 2007 and 2009, on a research placement in the R&amp;amp;D division of Tata Steel in Jamshedpur, I wrote a multithreaded web crawler as an indigenous search solution, and a localised search engine that ranked results by where you were asking from. It got written up in the &lt;cite&gt;Hindustan Times&lt;/cite&gt; under a headline I did not choose.&lt;a class=&quot;cit&quot; href=&quot;#s5-5&quot;&gt;5&lt;/a&gt; It was not sophisticated. It worked, and I wanted to spend my life on this.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;TWO&quot;&gt;The Mario problem&lt;/h4&gt;
+&lt;h2 data-n=&quot;TWO&quot;&gt;The Mario problem&lt;/h2&gt;
 
 &lt;p&gt;The PhD started at the Chinese University of Hong Kong, and the first idea I had that felt genuinely mine came from a video game.&lt;/p&gt;
 
@@ -872,7 +872,7 @@
 
 &lt;p&gt;I was, briefly, extremely pleased with myself. And then I learned how this actually works.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;THREE&quot;&gt;The part nobody tells you in the first year&lt;/h4&gt;
+&lt;h2 data-n=&quot;THREE&quot;&gt;The part nobody tells you in the first year&lt;/h2&gt;
 
 &lt;p&gt;Here is the thing I want to say plainly, because I have watched a decade of PhD students discover it the slow way.&lt;/p&gt;
 
@@ -892,7 +892,7 @@
 
 &lt;p&gt;What I did about it was not heroic. I adapted. I learned the machinery &amp;mdash; Dirichlet processes, Chinese restaurant franchises, samplers, the lot &amp;mdash; and I used it to carry the ideas I actually cared about. That is the honest version. I did not fight the system; I learned to speak it well enough that it would let my ideas through. I would give the same advice to a student today, with the same lack of pride about it.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FOUR&quot;&gt;Moscow, March 2013&lt;/h4&gt;
+&lt;h2 data-n=&quot;FOUR&quot;&gt;Moscow, March 2013&lt;/h2&gt;
 
 &lt;p&gt;The idea I carried through was word order.&lt;/p&gt;
 
@@ -910,7 +910,7 @@
 
 &lt;p&gt;Marc Najork was at that conference. He was then a Principal Researcher at Microsoft Research, one of the people who had built AltaVista, and he gave one of seven Industry Day keynotes, on social signals in Bing &amp;mdash; a talk that ended, per the conference report, by trying &amp;ldquo;to point out the limitations of social search and dispel its myths&amp;rdquo;.&lt;a class=&quot;cit&quot; href=&quot;#s5-8&quot;&gt;8&lt;/a&gt; Yandex filmed an interview with him in Moscow that week and put it up on 4 April 2013.&lt;a class=&quot;cit&quot; href=&quot;#s5-10&quot;&gt;10&lt;/a&gt; My memory is that he was in the hall for my talk. I cannot prove that part and I am not going to pretend otherwise; what the record establishes is that he was at that conference, and that I was making a large claim in a room that contained people who had built the systems I had grown up reading about.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FIVE&quot;&gt;So was I right?&lt;/h4&gt;
+&lt;h2 data-n=&quot;FIVE&quot;&gt;So was I right?&lt;/h2&gt;
 
 &lt;p&gt;Partly. And the way in which I was wrong is more interesting than the way in which I was right.&lt;/p&gt;
 
@@ -926,7 +926,7 @@
 
 &lt;p&gt;Set against it: in 2024 Chen, Chi, Wang and Zhou showed that permuting the order of the premises in a logical reasoning problem &amp;mdash; a change that cannot alter the answer &amp;mdash; causes accuracy drops of over 30% in state-of-the-art LLMs, and that presenting premises in the order the proof needs them dramatically improves performance.&lt;a class=&quot;cit&quot; href=&quot;#s5-16&quot;&gt;16&lt;/a&gt; That is not a model using word order well. It is a model whose behaviour is &lt;em&gt;hostage&lt;/em&gt; to order it has not properly understood. Which is, in a sense, the 2013 slide again, thirteen years and several orders of magnitude of compute later, wearing better clothes.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;WHAT I THINK&quot;&gt;Being early is worth almost nothing&lt;/h4&gt;
+&lt;h2 data-n=&quot;WHAT I THINK&quot;&gt;Being early is worth almost nothing&lt;/h2&gt;
 
 &lt;p&gt;Three things I have taken from this, none of them flattering.&lt;/p&gt;
 
@@ -937,7 +937,7 @@
 &lt;p&gt;&lt;strong&gt;The assumptions of convenience are where the future is.&lt;/strong&gt; Every field carries a simplification adopted because it made the equations work, which everyone knows is false and nobody has time to remove. Exchangeability was ours for twenty years. The useful question to ask of any field, including this one today, is not &amp;ldquo;what is the state of the art&amp;rdquo; but &amp;ldquo;what is the thing we all know is wrong and tolerate anyway&amp;rdquo;. In 2026, in my own area, my candidates are that a document has one meaning, that a benchmark score is a measurement, and that the tokenizer is a neutral piece of plumbing.&lt;a class=&quot;cit&quot; href=&quot;#s5-20&quot;&gt;20&lt;/a&gt; I could be wrong about all three. Someone should stand up in a room and say so.&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s5-1&quot;&gt;Brian Pinkerton, &lt;cite&gt;Finding What People Want: Experiences with the WebCrawler&lt;/cite&gt;, Proceedings of the Second International World Wide Web Conference, Chicago, 17&amp;ndash;20 October 1994. Author&amp;rsquo;s own copy: &lt;a href=&quot;http://www.thinkpink.com/bp/WebCrawler/WWW94.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;thinkpink.com&lt;/a&gt; (plain HTTP; the site has been online since the 1990s and the page was last modified in 2001).&lt;/li&gt;
         &lt;li id=&quot;s5-2&quot;&gt;Brian Pinkerton, &lt;cite&gt;WebCrawler: Finding What People Want&lt;/cite&gt;, doctoral dissertation, University of Washington, Department of Computer Science &amp;amp; Engineering, 2000; supervisory committee co-chairs Edward Lazowska and John Zahorjan. The quotation is from the Preface, p.&amp;nbsp;v; the abstract describes WebCrawler as &amp;ldquo;the first comprehensive full-text search engine for the World-Wide Web&amp;rdquo;. &lt;a href=&quot;http://www.thinkpink.com/bp/Thesis/Thesis.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;thinkpink.com/bp/Thesis/Thesis.pdf&lt;/a&gt;&lt;/li&gt;
@@ -980,28 +980,28 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;22&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;22&lt;/b&gt;
         &lt;span&gt;Researchers and engineers I have supervised or recruited to date&lt;a class=&quot;cit&quot; href=&quot;#s4-1&quot;&gt;1&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;11&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;11&lt;/b&gt;
         &lt;span&gt;PhD researchers currently in the group&lt;a class=&quot;cit&quot; href=&quot;#s4-1&quot;&gt;1&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;24.5&quot; data-dec=&quot;1&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;24.5%&lt;/b&gt;
         &lt;span&gt;NeurIPS 2025 acceptance rate &amp;mdash; 5,290 papers from 21,575 submissions&lt;a class=&quot;cit&quot; href=&quot;#s4-4&quot;&gt;4&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;89&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;89%&lt;/b&gt;
         &lt;span&gt;UK and Australian doctoral researchers satisfied with supervision, PRES 2025&lt;a class=&quot;cit&quot; href=&quot;#s4-2&quot;&gt;2&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;29&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;29%&lt;/b&gt;
         &lt;span&gt;Of supervisors with mandatory continuing development &lt;em&gt;as supervisors&lt;/em&gt;&lt;a class=&quot;cit&quot; href=&quot;#s4-3&quot;&gt;3&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;ONE&quot;&gt;&amp;ldquo;Independent&amp;rdquo; does not mean &amp;ldquo;on your own&amp;rdquo;&lt;/h4&gt;
+&lt;h2 data-n=&quot;ONE&quot;&gt;&amp;ldquo;Independent&amp;rdquo; does not mean &amp;ldquo;on your own&amp;rdquo;&lt;/h2&gt;
 
 &lt;p&gt;The single thing I want a student to feel, from month one, is that they are a researcher rather than a pair of hands. That means the research question is theirs to choose and theirs to defend. They get their own space, physical and intellectual: a desk, a project that has their name on the intellectual deed, and explicit permission to tell me I am wrong &amp;mdash; in group meeting, in front of everyone, with evidence.&lt;/p&gt;
 
@@ -1013,7 +1013,7 @@
 
 &lt;p&gt;So the arrangement is this. They own the question. I own the standard. They are free to spend a month chasing something I think will not work &amp;mdash; and they should, because I have been wrong about that more than once. What they are not free to do is take a half-argued claim to a top venue with my name on it, because the reviewers will be less kind than I am and the rejection will teach them less.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;TWO&quot;&gt;What &amp;ldquo;elevating the idea&amp;rdquo; actually means&lt;/h4&gt;
+&lt;h2 data-n=&quot;TWO&quot;&gt;What &amp;ldquo;elevating the idea&amp;rdquo; actually means&lt;/h2&gt;
 
 &lt;p&gt;Here is the part that sounds like arrogance and is really just arithmetic. NeurIPS 2025 took &lt;strong&gt;5,290 papers out of 21,575 valid main-track submissions&lt;/strong&gt; &amp;mdash; an acceptance rate of 24.52%, judged by 20,518 reviewers, 1,663 area chairs and 199 senior area chairs.&lt;a class=&quot;cit&quot; href=&quot;#s4-4&quot;&gt;4&lt;/a&gt; Three quarters of the work sent there was rejected, and a large fraction of it was good.&lt;/p&gt;
 
@@ -1030,7 +1030,7 @@
     &lt;li&gt;&lt;strong&gt;Their name, first.&lt;/strong&gt; On the work they led, they go first. This is not generosity; it is accuracy.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4 data-n=&quot;THREE&quot;&gt;The record&lt;/h4&gt;
+&lt;h2 data-n=&quot;THREE&quot;&gt;The record&lt;/h2&gt;
 
 &lt;p&gt;Philosophy is easy to assert, so here is the evidence, all of it, including the people whose work has not landed yet. Everything below is drawn from my own supervision record;&lt;a class=&quot;cit&quot; href=&quot;#s4-1&quot;&gt;1&lt;/a&gt; where an achievement has a public source, it is cited.&lt;/p&gt;
 
@@ -1169,7 +1169,7 @@
 
 &lt;p&gt;The fuller version of this record &amp;mdash; every publication, every destination, laid out person by person &amp;mdash; is on &lt;a href=&quot;https://bashthebuilder.github.io/students.html&quot;&gt;the mentorship page&lt;/a&gt;.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FOUR&quot;&gt;KTP: the same philosophy, with a company and a deadline attached&lt;/h4&gt;
+&lt;h2 data-n=&quot;FOUR&quot;&gt;KTP: the same philosophy, with a company and a deadline attached&lt;/h2&gt;
 
 &lt;p&gt;Knowledge Transfer Partnerships deserve their own section, because they are the version of this that cannot hide behind a long time horizon. A KTP Associate is a graduate employed to embed a piece of research inside a real business, with real money and a real board expecting something to work. Over 50% of Associates are offered a job by the host company at the end.&lt;a class=&quot;cit&quot; href=&quot;#s4-23&quot;&gt;23&lt;/a&gt;&lt;/p&gt;
 
@@ -1179,7 +1179,7 @@
 
 &lt;p&gt;One honest note on credit, since this entry is a claim about my own record. On the Mersea Homes partnership I was a co-investigator at a 40% role, not the lead academic; the university&#x27;s public write-up rightly names the colleagues who led it. On the Horus KTP I was the lead academic and principal investigator &amp;mdash; that one is mine to claim, and the university&#x27;s announcement records my role.&lt;a class=&quot;cit&quot; href=&quot;#s4-20&quot;&gt;20&lt;/a&gt; On another KTP I wrote the entire work package and plan and then handed the PI role to a colleague who had not yet led one, which I would do again. Supervision includes supervising your own appetite for the byline.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FIVE&quot;&gt;What it costs&lt;/h4&gt;
+&lt;h2 data-n=&quot;FIVE&quot;&gt;What it costs&lt;/h2&gt;
 
 &lt;p&gt;Now the part I would want to know if I were choosing a supervisor.&lt;/p&gt;
 
@@ -1189,7 +1189,7 @@
 
 &lt;p&gt;And I should say plainly: I love it. Not in the dutiful sense people write in promotion cases. The best hours of my week are the ones where somebody twenty years younger than me explains why my objection is wrong and turns out to be right. That has happened often enough that I have stopped being surprised by it and started designing for it.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SIX&quot;&gt;What I am not claiming&lt;/h4&gt;
+&lt;h2 data-n=&quot;SIX&quot;&gt;What I am not claiming&lt;/h2&gt;
 
 &lt;p&gt;Three caveats, because a table of achievements is exactly the kind of artefact that invites over-reading &amp;mdash; and I spent &lt;a href=&quot;https://bashthebuilder.github.io/myth-003.html&quot;&gt;the whole of MyTh 003&lt;/a&gt; arguing that a list of outputs is a question rather than a verdict.&lt;/p&gt;
 
@@ -1199,14 +1199,14 @@
     &lt;li&gt;&lt;strong&gt;The model has limits.&lt;/strong&gt; It scales badly &amp;mdash; there is a headcount past which &amp;ldquo;in the room every week&amp;rdquo; becomes a polite fiction, and I have felt the edge of it. And it suits people who want to argue. A researcher who wants a specification and a quiet life would be better served by someone else, and I try to say so honestly at interview rather than discover it in year two.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4 data-n=&quot;IF YOU ARE READING THIS AS AN APPLICANT&quot;&gt;Come and argue with me&lt;/h4&gt;
+&lt;h2 data-n=&quot;IF YOU ARE READING THIS AS AN APPLICANT&quot;&gt;Come and argue with me&lt;/h2&gt;
 
 &lt;p&gt;If you are thinking about a PhD and any of this sounds like the way you want to work &amp;mdash; you bring the question, I bring the standard and the stubbornness &amp;mdash; then write to me. Tell me what you find interesting and why the obvious answer to it is wrong. I do not need a polished proposal; I need evidence that there is something you cannot stop thinking about.&lt;/p&gt;
 
 &lt;p&gt;I read every one of these emails myself, and I would rather have a short message with one real idea in it than three pages of my own publications quoted back at me. Funding routes vary and I will be straight with you about what exists and what does not. But the first step is cheap: &lt;a href=&quot;mailto:shoaib.jameel@gmail.com&quot;&gt;shoaib.jameel@gmail.com&lt;/a&gt;.&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s4-1&quot;&gt;Shoaib Jameel, supervision record, current to August 2026 &amp;mdash; twenty-two researchers and engineers supervised or recruited, of whom eleven are currently in the group. Person-by-person detail, including publications and destinations, is set out on &lt;a href=&quot;https://bashthebuilder.github.io/students.html&quot;&gt;the mentorship page&lt;/a&gt; and in the &lt;a href=&quot;https://bashthebuilder.github.io/cv.html&quot;&gt;full CV&lt;/a&gt;. This is a personal record rather than an independently published source; individual achievements are cited separately below wherever a public record exists.&lt;/li&gt;
         &lt;li id=&quot;s4-2&quot;&gt;Advance HE, &lt;cite&gt;Postgraduate research experience up to highest level of satisfaction in more than 10 years&lt;/cite&gt;, 19 February 2026, reporting the 2025 Postgraduate Research Experience Survey: more than 35,000 postgraduate researchers at 93 institutions (including four in Australia); overall satisfaction 83%; satisfaction with supervision 89%. &lt;a href=&quot;https://advance-he.ac.uk/news-and-views/postgraduate-research-experience-highest-level-satisfaction-more-10-years/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;advance-he.ac.uk&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://advance-he.ac.uk/sites/default/files/2026-02/PRES_2025_sector_report_final.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;sector report (PDF)&lt;/a&gt;&lt;/li&gt;
@@ -1254,28 +1254,28 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;72&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;72&lt;/b&gt;
         &lt;span&gt;Papers a year &amp;mdash; one every five days &amp;mdash; the threshold that started this argument&lt;a class=&quot;cit&quot; href=&quot;#s3-1&quot;&gt;1&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;30.8&quot; data-dec=&quot;1&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;30.8%&lt;/b&gt;
         &lt;span&gt;Of 46,087 retractions across ten publishers name plagiarism&lt;a class=&quot;cit&quot; href=&quot;#s3-7&quot;&gt;7&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;51&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;51%&lt;/b&gt;
         &lt;span&gt;Honorary authorship, when declared contributions are checked against the criteria&lt;a class=&quot;cit&quot; href=&quot;#s3-5&quot;&gt;5&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;31&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;31%&lt;/b&gt;
         &lt;span&gt;Best overlap any algorithm achieved when trying to detect a ten-person collusion ring&lt;a class=&quot;cit&quot; href=&quot;#s3-16&quot;&gt;16&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;5&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;5&lt;/b&gt;
         &lt;span&gt;Outputs per person REF 2029 expects a submission not to exceed&lt;a class=&quot;cit&quot; href=&quot;#s3-13&quot;&gt;13&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;ONE&quot;&gt;What a big number is, and is not, evidence of&lt;/h4&gt;
+&lt;h2 data-n=&quot;ONE&quot;&gt;What a big number is, and is not, evidence of&lt;/h2&gt;
 
 &lt;p&gt;The modern version of this argument starts in 2018, when Ioannidis, Klavans and Boyack looked for authors who had published more than &lt;strong&gt;72 papers in a single calendar year&lt;/strong&gt; &amp;mdash; one every five days &amp;mdash; at any point between 2000 and 2016, and found thousands of them.&lt;a class=&quot;cit&quot; href=&quot;#s3-1&quot;&gt;1&lt;/a&gt; The threshold was chosen because it is the point at which a straightforward reading of authorship stops being physically credible.&lt;/p&gt;
 
@@ -1291,7 +1291,7 @@
 
 &lt;p&gt;I want to be blunt about what that means, because it cuts against the direction of travel in every comment thread on this subject. If the field that studies this professionally cannot agree where the line is, then a number on its own is not a finding. It is a prompt to ask a specific, answerable question: &lt;em&gt;what did this person actually do on this paper?&lt;/em&gt;&lt;/p&gt;
 
-&lt;h4 data-n=&quot;TWO&quot;&gt;Who goes on a paper, and how to decide it&lt;/h4&gt;
+&lt;h2 data-n=&quot;TWO&quot;&gt;Who goes on a paper, and how to decide it&lt;/h2&gt;
 
 &lt;p&gt;That question has a published answer, and it has had one for years. The ICMJE criteria require all four of the following: substantial contribution to conception, design, acquisition, analysis or interpretation; drafting or critically revising for important intellectual content; final approval of the version to be published; and agreement to be accountable for all aspects of the work.&lt;a class=&quot;cit&quot; href=&quot;#s3-6&quot;&gt;6&lt;/a&gt; The same document says explicitly that acquisition of funding, general supervision of a research group, general administrative support, and writing, technical or language editing &lt;strong&gt;do not on their own justify authorship&lt;/strong&gt;. People who contributed but do not meet all four should be acknowledged, with their role named.&lt;a class=&quot;cit&quot; href=&quot;#s3-6&quot;&gt;6&lt;/a&gt;&lt;/p&gt;
 
@@ -1308,7 +1308,7 @@
     &lt;li&gt;&lt;strong&gt;If you cannot describe your intellectual contribution to a paper in one sentence, you are not an author of it.&lt;/strong&gt; That is not an ICMJE rule. It is mine, and it has never once been difficult to apply.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4 data-n=&quot;THREE&quot;&gt;Plagiarism: the boring rules that actually work&lt;/h4&gt;
+&lt;h2 data-n=&quot;THREE&quot;&gt;Plagiarism: the boring rules that actually work&lt;/h2&gt;
 
 &lt;p&gt;Plagiarism is presenting someone else&amp;rsquo;s words, ideas, data or images as your own. That definition is easy. What is hard is that almost nobody who commits it set out to.&lt;/p&gt;
 
@@ -1332,7 +1332,7 @@
 
 &lt;p&gt;I work on these models and I use them. My position is not that you should not. It is that a language model produces text whose provenance is unknown to it and therefore unknown to you, and that plagiarism is defined by what appears under your name rather than by your intent when it got there. Use the thing to argue with, to restructure, to catch your own bad sentences. Do not use it to generate prose you have not verified against sources you have actually read, and declare it where the journal asks.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FOUR&quot;&gt;Collusion: the one we cannot currently catch&lt;/h4&gt;
+&lt;h2 data-n=&quot;FOUR&quot;&gt;Collusion: the one we cannot currently catch&lt;/h2&gt;
 
 &lt;p&gt;Fabrication gets the headlines. Plagiarism gets the software. Collusion gets almost nothing &amp;mdash; no detection tool worth the name, very little published prevalence data, and until recently not much policy either.&lt;/p&gt;
 
@@ -1362,7 +1362,7 @@
 
 &lt;p&gt;I wrote in &lt;a href=&quot;https://bashthebuilder.github.io/myth-001.html&quot;&gt;MyTh 001&lt;/a&gt; about reviewers outsourcing their judgement to language models, and argued that it was a workload symptom before it was an ethics failure. Collusion is not that. Nobody drifts into a collusion ring because their department shed a fifth of its staff. It is deliberate, it is coordinated, and it is the one item on this list for which I can find no structural excuse at all. It is also the one that most of the advice in this entry cannot reach. Everything else here is a habit you can build cheaply in advance &amp;mdash; a citation style, an authorship conversation, a rule about never pasting source text. Collusion is not defeated by a habit. It is defeated by somebody being willing to tell a chair what they were asked to do, which is a harder thing to ask of people and a much rarer thing to observe.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FIVE&quot;&gt;Why I will not tell you what I think about a live case&lt;/h4&gt;
+&lt;h2 data-n=&quot;FIVE&quot;&gt;Why I will not tell you what I think about a live case&lt;/h2&gt;
 
 &lt;p&gt;Now the part that this entry exists to say.&lt;/p&gt;
 
@@ -1372,7 +1372,7 @@
 
 &lt;p&gt;I have views about the cases in the news. I am not going to publish them, because I have not seen the evidence, and neither has anybody forming a confident opinion from a news article. That is not fence-sitting. It is the same standard I would want applied to me, and I would rather be dull about it than be one more person adding certainty to a matter that has not yet been established. If an institution reaches a finding, that finding will be public and arguable. Until then, the honest position is that I do not know.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SIX&quot;&gt;The count was never supposed to be the point&lt;/h4&gt;
+&lt;h2 data-n=&quot;SIX&quot;&gt;The count was never supposed to be the point&lt;/h2&gt;
 
 &lt;p&gt;The premise underneath all of this is that something changed &amp;mdash; that people once spent months on one problem and published a paper or two a year, and now the numbers are absurd. I have a great deal of sympathy for that account and I want to be careful with it, because nostalgia is not evidence and I do not have a clean historical median to hand.&lt;/p&gt;
 
@@ -1391,7 +1391,7 @@
 &lt;p&gt;I still think the best work I have done took months of being stuck, and produced very little that a counter could register. That is not a moral claim about other people&amp;rsquo;s output. It is just what the work felt like when it was going well, and I would not know how to want a career that never felt like that.&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s3-1&quot;&gt;John P. A. Ioannidis, Richard Klavans and Kevin W. Boyack, &lt;cite&gt;Thousands of scientists publish a paper every five days&lt;/cite&gt;, &lt;cite&gt;Nature&lt;/cite&gt; 561(7722), 12 September 2018, pp. 167&amp;ndash;169. Identifies authors exceeding 72 full papers in a single calendar year &amp;mdash; one every five days &amp;mdash; between 2000 and 2016. &lt;a href=&quot;https://www.nature.com/articles/d41586-018-06185-8&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;nature.com&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://pubmed.ncbi.nlm.nih.gov/30209384/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;pubmed&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s3-2&quot;&gt;John P. A. Ioannidis, Thomas A. Collins and Jeroen Baas, &lt;cite&gt;Evolving patterns of extreme publishing behavior across science&lt;/cite&gt;, &lt;cite&gt;Scientometrics&lt;/cite&gt; 129(9), September 2024, pp. 5783&amp;ndash;5796; doi:10.1007/s11192-024-05117-w. Defines extreme publishing as more than 60 full articles indexed in Scopus in one calendar year; 3,191 such authors outside physics against 12,624 within it, and 1,226 outside physics in 2022. &lt;a href=&quot;https://doi.org/10.1007/s11192-024-05117-w&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;doi.org&lt;/a&gt;&lt;/li&gt;
@@ -1434,24 +1434,24 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;15&quot;&gt;0&lt;/span&gt;&amp;times;&lt;/b&gt;
+        &lt;b&gt;15&amp;times;&lt;/b&gt;
         &lt;span&gt;Difference in tokens needed for the same text across languages&lt;a class=&quot;cit&quot; href=&quot;#s2-3&quot;&gt;3&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;200&quot;&gt;0&lt;/span&gt;+&lt;/b&gt;
+        &lt;b&gt;200+&lt;/b&gt;
         &lt;span&gt;Languages measured, with non-Latin scripts paying 3&amp;ndash;5&amp;times;&lt;a class=&quot;cit&quot; href=&quot;#s2-4&quot;&gt;4&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;1.5&quot; data-dec=&quot;1&quot;&gt;0&lt;/span&gt;m&lt;/b&gt;
+        &lt;b&gt;1.5m&lt;/b&gt;
         &lt;span&gt;Nahuatl speakers, against 1.52 billion for English&lt;a class=&quot;cit&quot; href=&quot;#s2-5&quot;&gt;5&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;4&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;4%&lt;/b&gt;
         &lt;span&gt;More human-rights-violating output from less Western-aligned models&lt;a class=&quot;cit&quot; href=&quot;#s2-6&quot;&gt;6&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;ONE&quot;&gt;The tax you pay for your alphabet&lt;/h4&gt;
+&lt;h2 data-n=&quot;ONE&quot;&gt;The tax you pay for your alphabet&lt;/h2&gt;
 
 &lt;p&gt;Start with the least arguable part, because it is arithmetic rather than politics.&lt;/p&gt;
 
@@ -1466,7 +1466,7 @@
 
 &lt;p&gt;I find this the most clarifying fact in the whole debate, because nobody chose it. No committee decided that Telugu speakers should pay a premium. It fell out of an engineering decision about compression, made by people optimising for the corpus in front of them. Which is exactly how this kind of bias usually arrives: not as prejudice, but as a default that nobody had a reason to question.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;TWO&quot;&gt;Data, not speakers, decides who the model serves&lt;/h4&gt;
+&lt;h2 data-n=&quot;TWO&quot;&gt;Data, not speakers, decides who the model serves&lt;/h2&gt;
 
 &lt;p&gt;The obvious assumption is that big languages are well served and small ones are not. It is wrong, and the counterexample is instructive.&lt;/p&gt;
 
@@ -1474,7 +1474,7 @@
 
 &lt;p&gt;So the variable is not how many people speak your language. It is how much of your language someone bothered to write down in a machine-readable form, and whether anyone funded that. Which means the map of who AI serves well is, to an uncomfortable degree, a map of historical investment in linguistic infrastructure &amp;mdash; colonial, national, academic. The model inherits that map without ever being told it is a map.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;THREE&quot;&gt;Whose values got called &amp;ldquo;alignment&amp;rdquo;&lt;/h4&gt;
+&lt;h2 data-n=&quot;THREE&quot;&gt;Whose values got called &amp;ldquo;alignment&amp;rdquo;&lt;/h2&gt;
 
 &lt;p&gt;Now the harder claim. A model trained overwhelmingly on one part of the world does not represent that part as &lt;em&gt;a&lt;/em&gt; culture. It represents it as the absence of culture &amp;mdash; the neutral case, from which everything else is a departure requiring a modifier. Ask for a wedding and you get one specific wedding. Ask for a family, a breakfast, a professional, a beautiful house, and the defaults have a postcode.&lt;/p&gt;
 
@@ -1482,7 +1482,7 @@
 
 &lt;p&gt;What makes the word &lt;em&gt;alignment&lt;/em&gt; worth pausing on is that it names a destination without naming it. Aligned to what? The honest answer, most of the time, is: to the preferences of the annotators who were hired, under the guidelines they were given, at the companies that could afford to run the process. That is a legitimate thing to optimise for. It is not a neutral thing, and the vocabulary invites us to forget the difference.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FOUR&quot;&gt;The finding that ruins the easy version of this argument&lt;/h4&gt;
+&lt;h2 data-n=&quot;FOUR&quot;&gt;The finding that ruins the easy version of this argument&lt;/h2&gt;
 
 &lt;p&gt;Here is where I part company with most people who agree with me so far.&lt;/p&gt;
 
@@ -1494,7 +1494,7 @@
 
 &lt;p&gt;Anyone selling you a clean answer to that has not read the tension carefully. I certainly do not have one. What I have is the conviction that the trade-off should be visible and argued about, rather than resolved silently in a guidelines document by whoever happens to be writing it.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;FIVE&quot;&gt;And we cannot currently tell whether any of it works&lt;/h4&gt;
+&lt;h2 data-n=&quot;FIVE&quot;&gt;And we cannot currently tell whether any of it works&lt;/h2&gt;
 
 &lt;p&gt;The methodological news is worse than the political news.&lt;/p&gt;
 
@@ -1502,7 +1502,7 @@
 
 &lt;p&gt;Read that again, because it undercuts a great deal of published work, including work I am sympathetic to. If reformatting your question moves the result more than swapping Japan for Germany does, then you are not measuring a property of the model. You are measuring your own questionnaire. A field cannot claim to have reduced cultural bias using an instrument that unreliable, and the honest position is that many confident claims in this area &amp;mdash; in both directions &amp;mdash; are currently unsupported.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;WHAT I THINK&quot;&gt;Self-awareness, not substitution&lt;/h4&gt;
+&lt;h2 data-n=&quot;WHAT I THINK&quot;&gt;Self-awareness, not substitution&lt;/h2&gt;
 
 &lt;p&gt;Six years on the same problem has moved me from the position most people start at to one that sounds duller and is, I think, correct.&lt;/p&gt;
 
@@ -1519,7 +1519,7 @@
 &lt;p&gt;When UNESCO&#x27;s statistics institute last put a headline number on this, in 2017, it counted 617 million children and adolescents not reaching minimum proficiency in reading and mathematics.&lt;a class=&quot;cit&quot; href=&quot;#s2-8&quot;&gt;8&lt;/a&gt; It is an old figure and I quote it with that caveat, but it is the one that was in front of me at the start, and it is why I began on picture books rather than benchmarks, and it is the thing I try to keep in view when this subject becomes an argument about definitions. Somewhere in that number is a child who would read more if the story looked like somewhere they had been. Whether the technology of this decade reaches them is not going to be settled by a leaderboard.&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s2-1&quot;&gt;Global Challenges Research Fund, &lt;cite&gt;Automatically Geo-Localising Reading Material Digital Artwork for Increased Reader Engagement&lt;/cite&gt;, £36,500, January&amp;ndash;July 2021, Principal Investigator: Shoaib Jameel. Compute supplied under an NVIDIA Academic Hardware Grant (Quadro RTX6000). Project detail and primary documents: &lt;a href=&quot;https://bashthebuilder.github.io/cultural-modelling.html&quot;&gt;the cultural AI paper trail&lt;/a&gt;.&lt;/li&gt;
         &lt;li id=&quot;s2-2&quot;&gt;Lingzhi Shen, Xiaohao Cai, Yunfei Long, Imran Razzak, Guanming Chen and Shoaib Jameel, &lt;cite&gt;CALM: Culturally Self-Aware Language Models&lt;/cite&gt;, Thirty-Ninth Conference on Neural Information Processing Systems (NeurIPS 2025); arXiv:2601.03483. &lt;a href=&quot;https://arxiv.org/abs/2601.03483&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;arxiv.org&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://neurips.cc/virtual/2025/poster/120260&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;NeurIPS poster&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://bashthebuilder.github.io/publications.html&quot;&gt;research page&lt;/a&gt;.&lt;/li&gt;
@@ -1551,24 +1551,24 @@
 
 &lt;div class=&quot;myth-figs&quot;&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;30&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;30%&lt;/b&gt;
         &lt;span&gt;Real-terms fall in university staff pay since 2011, on the unions&#x27; 2026/27 claim&lt;a class=&quot;cit&quot; href=&quot;#s1-23&quot;&gt;23&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;124&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;124&lt;/b&gt;
         &lt;span&gt;English providers &amp;mdash; 45% &amp;mdash; projected to run a deficit in 2025&amp;ndash;26&lt;a class=&quot;cit&quot; href=&quot;#s1-3&quot;&gt;3&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;95&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;95%&lt;/b&gt;
         &lt;span&gt;Students who now use generative AI in at least one way&lt;a class=&quot;cit&quot; href=&quot;#s1-2&quot;&gt;2&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
     &lt;div class=&quot;myth-fig&quot;&gt;
-        &lt;b&gt;&lt;span class=&quot;counter&quot; data-count=&quot;45&quot; data-post=&quot;%&quot;&gt;0&lt;/span&gt;&lt;/b&gt;
+        &lt;b&gt;45%&lt;/b&gt;
         &lt;span&gt;Students rating their course good value &amp;mdash; a ten-year high&lt;a class=&quot;cit&quot; href=&quot;#s1-1&quot;&gt;1&lt;/a&gt;&lt;/span&gt;
     &lt;/div&gt;
 &lt;/div&gt;
 
-&lt;h4 data-n=&quot;SQUEEZE ONE&quot;&gt;The wage that quietly halved its ambition&lt;/h4&gt;
+&lt;h2 data-n=&quot;SQUEEZE ONE&quot;&gt;The wage that quietly halved its ambition&lt;/h2&gt;
 
 &lt;p&gt;Start with the least glamorous number in the sector. The 2025&amp;ndash;26 national pay round opened with a &amp;ldquo;full and final&amp;rdquo; offer of &lt;strong&gt;1.4%&lt;/strong&gt;.&lt;a class=&quot;cit&quot; href=&quot;#s1-6&quot;&gt;6&lt;/a&gt; The 2026&amp;ndash;27 round improved on it: &lt;strong&gt;2%&lt;/strong&gt; from 1 August 2026, against a union claim of 3% plus RPI &amp;mdash; roughly 7%, or £3,000, whichever was greater. Universities in difficulty may defer even that award by up to eleven months, without back pay.&lt;a class=&quot;cit&quot; href=&quot;#s1-5&quot;&gt;5&lt;/a&gt;&lt;/p&gt;
 
@@ -1582,7 +1582,7 @@
 
 &lt;p&gt;The generational effect is the part that worries me most. Wonkhe&#x27;s read of the same data shows the share of academics under 35 sliding from nearly a third a decade ago to roughly a quarter today.&lt;a class=&quot;cit&quot; href=&quot;#s1-13&quot;&gt;13&lt;/a&gt; You do not notice a missing cohort in the year it fails to arrive. You notice it fifteen years later, when there is nobody to hand the field to.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SQUEEZE TWO&quot;&gt;&amp;ldquo;Falling student numbers&amp;rdquo; is the wrong description of a real problem&lt;/h4&gt;
+&lt;h2 data-n=&quot;SQUEEZE TWO&quot;&gt;&amp;ldquo;Falling student numbers&amp;rdquo; is the wrong description of a real problem&lt;/h2&gt;
 
 &lt;p&gt;Here is where I part company with the standard account. Domestic demand for UK higher education is not falling. In the 2026 admissions cycle, &lt;strong&gt;338,940&lt;/strong&gt; UK 18-year-olds applied by the January deadline, up 4.8% on the previous year, with total applicants reaching 619,360.&lt;a class=&quot;cit&quot; href=&quot;#s1-16&quot;&gt;16&lt;/a&gt; Acceptances of UK undergraduates through UCAS grew 3.1% in 2025 against the same point in 2024, as reported by the Office for Students.&lt;a class=&quot;cit&quot; href=&quot;#s1-3&quot;&gt;3&lt;/a&gt; On the raw headcount, more young people want a degree than ever.&lt;/p&gt;
 
@@ -1599,7 +1599,7 @@
 
 &lt;p&gt;And the demographic reprieve is temporary. The current bulge of UK 18-year-olds peaks around 2030. What follows is a smaller cohort arriving into a sector that will by then have cut the capacity it is now cutting.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SQUEEZE THREE&quot;&gt;The machine that writes, and now marks, and now reviews&lt;/h4&gt;
+&lt;h2 data-n=&quot;SQUEEZE THREE&quot;&gt;The machine that writes, and now marks, and now reviews&lt;/h2&gt;
 
 &lt;p&gt;I work on language models. I am not going to pretend to be a neutral observer, and I am not going to perform alarm I do not feel. But the speed of what happened to academic practice in three years deserves to be stated without euphemism.&lt;/p&gt;
 
@@ -1615,7 +1615,7 @@
 
 &lt;p&gt;And students notice the asymmetry. Sixty-eight per cent say AI skills are essential for the world they are entering; fewer than half &amp;mdash; 48% &amp;mdash; think their teaching staff are helping them build those skills.&lt;a class=&quot;cit&quot; href=&quot;#s1-2&quot;&gt;2&lt;/a&gt; That gap is a straightforward indictment, and it is ours, not theirs.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;SQUEEZE FOUR&quot;&gt;What a degree is now worth &amp;mdash; and the surprise in the data&lt;/h4&gt;
+&lt;h2 data-n=&quot;SQUEEZE FOUR&quot;&gt;What a degree is now worth &amp;mdash; and the surprise in the data&lt;/h2&gt;
 
 &lt;p&gt;Here is the good news I promised, and I want to give it its full weight rather than a grudging clause.&lt;/p&gt;
 
@@ -1627,7 +1627,7 @@
 
 &lt;p&gt;Put the two findings together and you get something more interesting than either alone. Students value the experience &lt;em&gt;more&lt;/em&gt; than they did, while the economic case for it looks &lt;em&gt;worse&lt;/em&gt; than it did. That combination should demolish the framing that has governed English higher education policy for fifteen years &amp;mdash; that a degree is an individual investment purchased for a private financial return, and that a course is failing if its graduate salary premium is thin. Students are telling us, with their satisfaction scores and their 14 hours of shift work, that they are buying something else as well. The policy machinery has no column for it.&lt;/p&gt;
 
-&lt;h4 data-n=&quot;WHAT I THINK&quot;&gt;Four squeezes, one system&lt;/h4&gt;
+&lt;h2 data-n=&quot;WHAT I THINK&quot;&gt;Four squeezes, one system&lt;/h2&gt;
 
 &lt;p&gt;What makes 2026 different is not the severity of any one pressure but the fact that they now feed each other. Deficits produce redundancies. Redundancies produce workload. Workload produces the AI shortcut &amp;mdash; in marking, in reviewing, in the parts of the job nobody defends in public. Degraded teaching and degraded review erode the thing a university actually sells, which is credible judgement. And an institution whose judgement is not credible has no answer at all for the eighteen-year-old asking why they should spend £9,790 a year plus three years of foregone earnings on it.&lt;/p&gt;
 
@@ -1644,7 +1644,7 @@
 &lt;p&gt;So here is the single sentence: &lt;strong&gt;we have spent fifteen years asking universities to do more, for less, for more people, and we are now surprised that the arithmetic caught up.&lt;/strong&gt;&lt;/p&gt;
 
 &lt;div class=&quot;myth-src&quot;&gt;
-    &lt;h4&gt;Sources&lt;/h4&gt;
+    &lt;h2&gt;Sources&lt;/h2&gt;
     &lt;ol&gt;
         &lt;li id=&quot;s1-1&quot;&gt;Jonathan Neves, Rose Stephenson and Charlotte Armstrong, &lt;cite&gt;Student Academic Experience Survey 2026&lt;/cite&gt;, Higher Education Policy Institute &amp;amp; Advance HE, 11 June 2026 (10,065 full-time undergraduates). &lt;a href=&quot;https://www.hepi.ac.uk/reports/the-student-academic-experience-survey-2026/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;hepi.ac.uk&lt;/a&gt;&lt;/li&gt;
         &lt;li id=&quot;s1-2&quot;&gt;Rose Stephenson and Charlotte Armstrong, &lt;cite&gt;Student Generative AI Survey 2026&lt;/cite&gt;, Higher Education Policy Institute (sponsored by Kortext), 12 March 2026 (1,054 full-time UK undergraduates, fieldwork December 2025). &lt;a href=&quot;https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;hepi.ac.uk&lt;/a&gt;&lt;/li&gt;

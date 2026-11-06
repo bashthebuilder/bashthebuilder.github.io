@@ -19,6 +19,7 @@
     <meta name="twitter:description" content="Fifteen-plus years of AI research, told as one throughline — probabilistic foundations, multi-modal systems, oculomics, and culturally self-aware LLMs.">
     <meta name="twitter:image" content="https://bashthebuilder.github.io/Shoaib_Profile_ID.jpg">
     <link rel="stylesheet" href="style.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -200,11 +201,11 @@
                 <span class="stat-label">Publications in Top Venues</span>
             </div>
             <div class="card stat-card">
-                <span class="stat-value"><span class="rp-counter" data-target="1200" data-suffix="+">0</span></span>
+                <span class="stat-value"><span class="rp-counter" data-target="1400" data-suffix="+">0</span></span>
                 <span class="stat-label">Citations, <a href="https://www.semanticscholar.org/author/Shoaib-Jameel/38797620" target="_blank" rel="noopener" style="color:inherit;">Semantic Scholar</a></span>
             </div>
             <div class="card stat-card">
-                <span class="stat-value"><span class="rp-counter" data-target="18" data-suffix="">0</span></span>
+                <span class="stat-value"><span class="rp-counter" data-target="20" data-suffix="">0</span></span>
                 <span class="stat-label">h-index</span>
             </div>
             <div class="card stat-card">
@@ -287,8 +288,8 @@
                 <h3>Probabilistic Foundations</h3>
                 <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Every model I've built since 2009 rests on the same conviction: intelligence isn't about being right, it's about knowing how unsure you are. My PhD work on latent topic discovery grew into a decade of <span class="highlight-text">Bayesian non-parametric models</span> and approximate inference — the mathematical bedrock that lets AI reason honestly about what it doesn't know, in domains where a falsely confident answer is worse than none at all.</p>
                 <div class="rp-chips">
-                    <span class="rp-chip">1,200+ citations</span>
-                    <span class="rp-chip">h-index 18</span>
+                    <span class="rp-chip">1,400+ citations</span>
+                    <span class="rp-chip">h-index 20</span>
                     <span class="rp-chip">Foundational since 2009</span>
                 </div>
                 <div class="pub-item"><span class="tag">CIKM 2026</span><h4 style="color: #fff; margin-bottom: 0.25rem;">PROCS: Uncertainty-Aware Knowledge Graph Embeddings via Conceptual Spaces</h4></div>
@@ -487,7 +488,7 @@
         </section>
 
         <div style="text-align: center; margin-bottom: 4rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-            <a href="all-publications.html" class="tag" style="padding: 16px 32px; background: #6366f1; color: white; text-decoration: none; font-size: 1.1rem;">Browse All 102 Publications →</a>
+            <a href="all-publications.html" class="tag" style="padding: 16px 32px; background: #5b5ef0; color: white; text-decoration: none; font-size: 1.1rem;">Browse All 102 Publications →</a>
             <a href="timeline.html" class="tag" style="padding: 16px 32px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border); font-size: 1.1rem;">See the Full Career Story</a>
             <a href="https://scholar.google.co.uk/citations?user=gyy0YOIAAAAJ" class="tag" style="padding: 16px 32px; background: rgba(255,255,255,0.05); color: white; text-decoration: none; border: 1px solid var(--glass-border); font-size: 1.1rem;">Google Scholar</a>
         </div>
@@ -542,16 +543,13 @@
                 requestAnimationFrame(tick);
             });
         }
-        let countersStarted = false;
-        function checkCounters() {
-            if (countersStarted) return;
-            const el = document.querySelector('.rp-counter');
-            if (!el) return;
-            const top = el.getBoundingClientRect().top;
-            if (top < window.innerHeight - 60) { countersStarted = true; runCounters(); }
+        const firstCounter = document.querySelector('.rp-counter');
+        if (firstCounter) {
+            const counterObserver = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting)) { counterObserver.disconnect(); runCounters(); }
+            });
+            counterObserver.observe(firstCounter);
         }
-        window.addEventListener('scroll', checkCounters);
-        window.addEventListener('resize', checkCounters);
 
         // Network diagram: draw-in edges + hover interactivity
         const netCaptions = {
@@ -606,7 +604,6 @@
 
         revealSmall();
         updateProgress();
-        checkCounters();
     </script>
     <script src="reveal.js"></script>
     <script src="nav.js"></script>
