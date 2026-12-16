@@ -135,7 +135,7 @@ def jsonld(entry, url, image):
         "headline": strip_tags(entry["title"]),
         "description": strip_tags(entry["dek"]),
         "datePublished": entry["iso"],
-        "dateModified": entry["iso"],
+        "dateModified": entry.get("updated", entry["iso"]),
         "author": {"@type": "Person", "name": AUTHOR,
                    "email": EMAIL, "url": SITE + "/index.html"},
         "publisher": {"@type": "Person", "name": AUTHOR},
@@ -410,7 +410,7 @@ def settle_counters(body):
 
 
 def build_feed(entries):
-    updated = max(e["iso"] for e in entries)
+    updated = max(e.get("updated", e["iso"]) for e in entries)
     out = ['<?xml version="1.0" encoding="utf-8"?>',
            # Gives the feed a human-readable face when opened in a browser.
            # Feed readers ignore it and parse the XML underneath.
@@ -442,7 +442,7 @@ def build_feed(entries):
             f'    <link href="{url}" rel="alternate" type="text/html"/>',
             f'    <id>{url}</id>',
             f'    <published>{e["iso"]}</published>',
-            f'    <updated>{e["iso"]}</updated>',
+            f'    <updated>{e.get("updated", e["iso"])}</updated>',
             f'    <summary type="text">{html.escape(strip_tags(e["dek"]))}</summary>',
         ]
         out += [f'    <category term="{html.escape(t)}"/>' for t in e["tags"]]
@@ -461,7 +461,7 @@ def update_sitemap(entries):
     src = re.sub(r'\s*<url><loc>[^<]*myth-\d+\.html</loc>[^\n]*</url>', "", src)
     lines = "".join(
         f'\n  <url><loc>{SITE}/myth-{e["number"]}.html</loc>'
-        f'<lastmod>{e["iso"][:10]}</lastmod><priority>0.7</priority></url>'
+        f'<lastmod>{e.get("updated", e["iso"])[:10]}</lastmod><priority>0.7</priority></url>'
         for e in entries)
     # Match the index line whatever priority it currently carries, so that
     # rebuilding is idempotent rather than silently dropping the entries.
