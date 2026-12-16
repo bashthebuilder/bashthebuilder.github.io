@@ -123,6 +123,8 @@ def meta_tags(title, desc, url, *, article=None, image=OG_IMAGE):
     if article:
         t += [
             f'    <meta property="article:published_time" content="{article["iso"]}">',
+        ] + ([f'    <meta property="article:modified_time" content="{article["updated"]}">']
+             if article.get("updated") else []) + [
             f'    <meta property="article:author" content="{AUTHOR}">',
         ] + [f'    <meta property="article:tag" content="{tag}">' for tag in article["tags"]]
     return "\n".join(t)
@@ -155,8 +157,14 @@ def jsonld(entry, url, image):
 def build_entry_page(entry, newer, older):
     num = entry["number"]
     url = f"{SITE}/myth-{num}.html"
-    title = f'MyTh {num} &middot; {entry["title"]} | Shoaib Jameel'
-    desc = html.escape(strip_tags(entry["dek"])[:300], quote=True)
+    # "seotitle" and "summary" are optional: a plainer title and a description short
+    # enough for a search result, for entries whose title does not name the subject.
+    title = f'{entry.get("seotitle") or "MyTh " + num + " &middot; " + entry["title"]} | Shoaib Jameel'
+    desc = html.escape(entry.get("summary") or strip_tags(entry["dek"])[:300], quote=True)
+    updated = ""
+    if entry.get("updated"):
+        d = datetime.fromisoformat(entry["updated"])
+        updated = f" &middot; Updated {d.day} {d:%B %Y}"
     card = f"{SITE}/assets/og/myth-{num}.png"
     body = rewrite_crossrefs(entry["body"])
     body = "\n".join(("            " + l) if l.strip() else l for l in body.split("\n"))
@@ -201,7 +209,7 @@ def build_entry_page(entry, newer, older):
                 <h1>{entry["title"]}</h1>
                 <p class="myth-dek">{entry["dek"]}</p>
                 <span class="myth-meta">
-                    <span class="myth-date">{entry["date"]}</span>{tags}
+                    <span class="myth-date">{entry["date"]}{updated}</span>{tags}
                 </span>
             </header>
 
