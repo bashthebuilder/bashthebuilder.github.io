@@ -250,10 +250,9 @@ def build_entry_page(entry, newer, older):
 
 def build_index(entries):
     url = f"{SITE}/myth.html"
-    title = "MyTh &mdash; My Thoughts | Shoaib Jameel"
-    desc = ("MyTh &mdash; My Thoughts. Numbered, dated essays by Shoaib Jameel on research, "
-            "universities, technology and whatever else is worth an argument. Evidence-led, "
-            "sourced, and occasionally political.")
+    title = "MyTh: Essays on AI, Universities and Politics | Shoaib Jameel"
+    desc = ("MyTh, My Thoughts: numbered, dated essays by Shoaib Jameel on AI research, "
+            "universities, technology and politics. Evidence-led, sourced, and open to argument.")
 
     cards = []
     for e in entries:
