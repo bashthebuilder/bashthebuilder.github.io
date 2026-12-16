@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBC Fee Calculator: £150 National Media Licence vs £180 TV Licence</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate" type="application/atom+xml" title="MyTh &mdash; My Thoughts" href="feed.xml">
+    <meta name="description" content="Will you pay more or less under the £150 National Media Licence? Answer three questions to compare your household’s bill with today’s £180 TV licence.">
+    <link rel="canonical" href="https://bashthebuilder.github.io/bbc-fee-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shoaib Jameel">
+    <meta property="og:title" content="BBC Fee Calculator: £150 National Media Licence vs £180 TV Licence">
+    <meta property="og:description" content="Will you pay more or less under the £150 National Media Licence? Answer three questions to compare your household’s bill with today’s £180 TV licence.">
+    <meta property="og:image" content="https://bashthebuilder.github.io/assets/og/bbc-fee-calculator.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://bashthebuilder.github.io/bbc-fee-calculator.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BBC Fee Calculator: £150 National Media Licence vs £180 TV Licence">
+    <meta name="twitter:description" content="Will you pay more or less under the £150 National Media Licence? Answer three questions to compare your household’s bill with today’s £180 TV licence.">
+    <meta name="twitter:image" content="https://bashthebuilder.github.io/assets/og/bbc-fee-calculator.png">
+    <link rel="stylesheet" href="style.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .bf-hero { padding: 150px 0 0; margin-bottom: 2.5rem; }
+        .bf-hero h1 { font-size: 3.4rem; letter-spacing: -2px; line-height: 1.1; margin-bottom: 1.2rem; }
+        .bf-hero .lead { max-width: 64ch; }
+        .bf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: start; margin-bottom: 3rem; }
+        .bf-panel { min-width: 0; padding: 2rem 2.2rem; border-radius: 24px; background: #0d1018; border: 1px solid var(--glass-border); }
+        .bf-panel fieldset { border: 0; padding: 0; margin: 0 0 1.8rem; min-width: 0; }
+        .bf-panel legend, .bf-people > label { color: #f1f5f9; font-weight: 800; font-size: 1.08rem; margin-bottom: .8rem; padding: 0; }
+        .bf-opt { display: flex; gap: .8rem; align-items: flex-start; padding: .6rem .7rem; margin: 0 -.7rem; border-radius: 10px; cursor: pointer; color: #cbd5e1; font-size: 1rem; line-height: 1.5; }
+        .bf-opt:hover { background: rgba(255,255,255,.04); }
+        .bf-opt input { flex: none; width: 19px; height: 19px; margin: 3px 0 0; accent-color: #6366f1; }
+        .bf-opt input:focus-visible, .bf-people input:focus-visible, .bf-copy:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+        .bf-people label { display: block; }
+        .bf-people input { width: 110px; padding: 10px 14px; border-radius: 10px; color: #f1f5f9; background: rgba(255,255,255,.05); border: 1px solid var(--glass-border); font: inherit; }
+        .bf-result { position: sticky; top: 24px; }
+        .bf-head { color: #f1f5f9; font-size: 1.7rem; font-weight: 800; line-height: 1.3; margin: 0 0 1.4rem; }
+        .bf-head.more { color: #fca5a5; }
+        .bf-head.less { color: #86efac; }
+        .bf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
+        .bf-two div { padding: 1.1rem 1.2rem; border-radius: 16px; background: rgba(99,102,241,.07); border: 1px solid rgba(129,140,248,.22); }
+        .bf-two span { display: block; color: #94a3b8; font-size: .86rem; line-height: 1.4; }
+        .bf-two b { display: block; color: #f1f5f9; font-size: 2.2rem; font-weight: 900; letter-spacing: -1px; line-height: 1.25; }
+        .bf-rows { margin: 0 0 1.2rem; }
+        .bf-rows div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--glass-border); }
+        .bf-rows dt { color: #94a3b8; font-size: .95rem; }
+        .bf-rows dd { margin: 0; color: #f1f5f9; font-weight: 800; white-space: nowrap; }
+        .bf-notes { margin: 0 0 1.4rem 1.1rem; color: #cbd5e1; font-size: .95rem; line-height: 1.6; }
+        .bf-notes li { margin-bottom: .5rem; }
+        .bf-copy { padding: 11px 24px; border-radius: 100px; border: 0; cursor: pointer; font: inherit; font-size: .95rem; font-weight: 700; color: #fff; background: #5b5ef0; }
+        .bf-copied { display: block; margin-top: .7rem; color: #94a3b8; font-size: .9rem; }
+        .bf-text { color: var(--text-muted); max-width: 74ch; line-height: 1.75; }
+        .bf-text li { margin-bottom: .7rem; }
+        .bf-text strong { color: #fff; }
+        [hidden] { display: none !important; }
+        @media (max-width: 900px) { .bf-hero h1 { font-size: 2.3rem; letter-spacing: -1px; } .bf-grid { grid-template-columns: 1fr; } .bf-result { position: static; } .bf-panel { padding: 1.5rem 1.3rem; } }
+    </style>
+</head>
+<body>
+    <div class="liquid-bg"></div>
+    <div class="scroll-progress"></div>
+
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">SHOAIB JAMEEL</a>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="nav-links">
+                <a href="index.html">Profile</a>
+                <a href="cv.html">CV</a>
+                <span class="nav-label">Story</span>
+                <a href="timeline.html">Timeline</a>
+                <a href="undergraduate.html">Early Work</a>
+                <a href="thesis.html">Thesis</a>
+                <span class="nav-label">Research</span>
+                <a href="publications.html">Overview</a>
+                <a href="cultural-modelling.html">Cultural AI</a>
+                <a href="resources.html">Defence AI</a>
+                <a href="conceptual-spaces.html">Conceptual Spaces</a>
+                <span class="nav-label">Impact</span>
+                <a href="industry.html">Industry</a>
+                <a href="ai-leadership.html">AI Leadership</a>
+                <a href="press.html">Press</a>
+                <span class="nav-label">Teaching</span>
+                <a href="students.html">Mentorship</a>
+                <a href="teaching.html">Teaching</a>
+                <a href="competitive-programming.html">Competitive Coding</a>
+                <span class="nav-label">Writing</span>
+                <a href="myth.html">MyTh</a>
+                <a href="tokenizer-tax.html">Tokenizer Tax</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="bf-hero reveal">
+            <span class="section-title">Calculator &middot; Figures as of 16 December 2026</span>
+            <h1 class="liquid-text">What will the new BBC fee cost you?</h1>
+            <p class="lead">From January 2028 the government plans to replace the £180 TV licence with a £150 National Media Licence for every household, whether or not anyone watches. Some homes will pay less. Some will pay for the first time. Find out which you are.</p>
+        </section>
+
+        <noscript><p class="bf-text">The calculator needs JavaScript. In short: a home paying £180 now would pay £150. A home that needs no licence now would go from nothing to £150, or £100 if it qualifies for the planned basic tier.</p></noscript>
+
+        <section class="bf-grid" id="calculator">
+            <form class="bf-panel" id="bf-form">
+                <fieldset>
+                    <legend>1. Does anyone in your home&hellip;</legend>
+                    <label class="bf-opt"><input type="checkbox" name="live" checked><span>watch or record <strong style="color:#fff">live TV</strong>, on any channel or service?</span></label>
+                    <label class="bf-opt"><input type="checkbox" name="iplayer" checked><span>use <strong style="color:#fff">BBC iPlayer</strong>?</span></label>
+                    <p style="color:#94a3b8; font-size:.9rem; line-height:1.5; margin:.5rem 0 0;">Leave both empty if you only use on-demand Netflix, YouTube, DVDs and the like, or nothing at all.</p>
+                </fieldset>
+                <fieldset>
+                    <legend>2. Do any of these apply?</legend>
+                    <label class="bf-opt"><input type="radio" name="disc" value="none" checked><span>None of these</span></label>
+                    <label class="bf-opt"><input type="radio" name="disc" value="pension"><span>Someone is 75 or over, and they or their live-in partner get Pension Credit</span></label>
+                    <label class="bf-opt"><input type="radio" name="disc" value="blind"><span>Someone is registered blind or severely sight impaired</span></label>
+                    <label class="bf-opt"><input type="radio" name="disc" value="care"><span>You live in eligible residential care or sheltered housing</span></label>
+                </fieldset>
+                <fieldset id="bf-basic">
+                    <legend>3. Might you qualify for the £100 basic tier?</legend>
+                    <label class="bf-opt"><input type="checkbox" name="basic"><span>Possibly: we are under 25, would struggle to pay, or cannot make full use of BBC services</span></label>
+                </fieldset>
+                <div class="bf-people">
+                    <label for="bf-people">How many people live with you, including you?</label>
+                    <input type="number" id="bf-people" name="people" min="1" max="20" step="1" value="1" inputmode="numeric">
+                </div>
+            </form>
+
+            <div class="bf-panel bf-result">
+                <p class="bf-head" id="bf-head" aria-live="polite"></p>
+                <div class="bf-two">
+                    <div><span>Now, per year</span><b id="bf-now"></b></div>
+                    <div><span>Planned, from 2028</span><b id="bf-then"></b></div>
+                </div>
+                <dl class="bf-rows" id="bf-rows"></dl>
+                <ul class="bf-notes" id="bf-notes"></ul>
+                <button type="button" class="bf-copy" id="bf-copy">Copy my result</button>
+                <span class="bf-copied" id="bf-copied" role="status"></span>
+            </div>
+        </section>
+
+        <section class="reveal" style="margin-bottom: 3rem;">
+            <div class="card">
+                <span class="section-title">What is known, and what is not</span>
+                <h2 style="font-size: 1.7rem; margin-bottom: 1.2rem;">Where these numbers come from.</h2>
+                <ul class="bf-text" style="margin: 0 0 1.4rem 1.2rem;">
+                    <li><strong>Today:</strong> a licence costs £180 a year. It is needed to watch or record live TV on any service, or to use iPlayer. <a href="https://www.gov.uk/find-licences/tv-licence" target="_blank" rel="noopener" style="color:#a5b4fc;">GOV.UK: TV Licence</a>; <a href="https://www.gov.uk/free-discount-tv-licence" target="_blank" rel="noopener" style="color:#a5b4fc;">free and discounted licences</a>.</li>
+                    <li><strong>From 2028:</strong> £150 for all households &ldquo;regardless of the content they consume&rdquo;, rising with inflation after that. The existing discounts stay. <a href="https://www.gov.uk/government/publications/our-national-broadcaster-personal-local-universal-the-bbc-royal-charter-review-white-paper" target="_blank" rel="noopener" style="color:#a5b4fc;">BBC Charter Review White Paper</a>, chapter 5.</li>
+                    <li><strong>Not decided:</strong> who gets the £100 basic tier. The government will consult on it, and has named under-25s, people who cannot make full use of BBC services, and hardship support as things to consider.</li>
+                    <li><strong>Not published:</strong> the exact discounted prices. I assume the 50% discount for blind people becomes half of £150, and that the £7.50 residential care rate does not change.</li>
+                    <li><strong>Not law yet:</strong> the new fee needs an Act of Parliament, so any of this could change.</li>
+                </ul>
+                <p class="bf-text">The fee is charged per household, so it is the same for one person as for six. This page leaves out black-and-white licences (£60.50), second homes, separate tenancies in shared houses, and businesses. It is a guide, not official advice. Nothing you enter leaves your browser.</p>
+            </div>
+        </section>
+
+        <section class="reveal" style="margin: 0 0 4rem;">
+            <div class="card" style="background: linear-gradient(135deg, rgba(99,102,241,.07), rgba(236,72,153,.05));">
+                <span class="section-title">My view</span>
+                <h2 style="font-size: 1.7rem; margin-bottom: 1rem;">I think charging people who do not watch is wrong.</h2>
+                <p class="bf-text" style="margin-bottom: 1.5rem;">I have tried to keep that out of the arithmetic, which shows the winners as well as the losers. The argument, with its sources and some jokes about sausages, is in the essay.</p>
+                <a href="myth-010.html" class="tag" style="padding: 14px 28px; background:#5b5ef0; color:#fff; text-decoration:none;">Read The Bill for Not Watching</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Shoaib Jameel &middot; University of Southampton</p>
+        </div>
+    </footer>
+
+    <script src="reveal.js"></script>
+    <script src="nav.js"></script>
+    <script>
+    (function () {
+        'use strict';
+        // Pounds a year. Sources are listed on the page.
+        var NOW = { none: 180, pension: 0, blind: 90, care: 7.5 };
+        var THEN = { none: 150, pension: 0, blind: 75, care: 7.5 };   // blind and care are assumptions
+        var BASIC = 100;
+
+        function work(s) {
+            var needs = s.live || s.iplayer;
+            var basic = s.basic && s.disc === 'none';
+            return { needs: needs, basic: basic, now: needs ? NOW[s.disc] : 0,
+                     then: THEN[s.disc], low: basic ? BASIC : THEN[s.disc] };
+        }
+        window.bbcFee = work;   // used for testing
+
+        var $ = function (id) { return document.getElementById(id); };
+        var form = $('bf-form'), share = '';
+        var gbp = function (n) { return '£' + (n % 1 ? n.toFixed(2) : n.toLocaleString('en-GB')); };
+        var range = function (a, b) { return a === b ? gbp(a) : gbp(a) + ' or ' + gbp(b); };
+        var change = function (d) { return d === 0 ? 'no change' : gbp(Math.abs(d)) + (d > 0 ? ' more' : ' less'); };
+
+        function draw() {
+            var f = form.elements;
+            var s = { live: f.live.checked, iplayer: f.iplayer.checked, basic: f.basic.checked, disc: f.disc.value };
+            var r = work(s), d = r.then - r.now;
+            var people = Math.min(20, Math.max(1, Math.round(+f.people.value) || 1));
+            $('bf-basic').hidden = s.disc !== 'none';
+
+            var head = d === 0 ? (r.then === 0 ? 'You would still pay nothing.' : 'You would pay about the same.')
+                : r.now === 0 ? 'You would go from paying nothing to paying ' + gbp(r.then) + ' a year.'
+                : 'You would pay ' + change(d) + ' a year.';
+            $('bf-head').textContent = head;
+            $('bf-head').className = 'bf-head' + (d > 0 ? ' more' : d < 0 ? ' less' : '');
+            $('bf-now').textContent = gbp(r.now);
+            $('bf-then').textContent = gbp(r.then);
+
+            var rows = [['Each month, from 2028', gbp(r.then / 12)],
+                        ['Over five years, before inflation', change(d * 5)]];
+            if (r.basic) { rows.unshift(['If you get the £100 basic tier', change(r.low - r.now) + ' a year']); }
+            if (people > 1) { rows.push(['Per person, per year', gbp(r.then / people)]); }
+            $('bf-rows').textContent = '';
+            rows.forEach(function (x) {
+                var div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+                dt.textContent = x[0]; dd.textContent = x[1];
+                div.appendChild(dt); div.appendChild(dd); $('bf-rows').appendChild(div);
+            });
+
+            var notes = [];
+            if (!r.needs) { notes.push('You do not need a TV licence today, because nobody watches live TV or uses iPlayer.'); }
+            if (r.basic) { notes.push('Nobody knows yet who will qualify for the basic tier. The government is due to consult on it in the new year.'); }
+            if (s.disc === 'pension') { notes.push('The White Paper says free licences for people aged 75 and over on Pension Credit will stay. Today you have to apply for one.'); }
+            if (s.disc === 'blind') { notes.push('The 50% discount stays. £75 is my assumption: half of the new fee.'); }
+            if (s.disc === 'care') { notes.push('The reduced rate stays. The new price has not been published, so I assume it remains £7.50.'); }
+            $('bf-notes').textContent = '';
+            notes.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; $('bf-notes').appendChild(li); });
+
+            share = 'Under the planned BBC fee, my household would go from ' + gbp(r.now) + ' to ' + range(r.low, r.then) +
+                ' a year. What about yours? https://bashthebuilder.github.io/bbc-fee-calculator.html';
+            $('bf-copied').textContent = '';
+        }
+
+        form.addEventListener('input', draw);
+        form.addEventListener('submit', function (e) { e.preventDefault(); });
+        $('bf-copy').addEventListener('click', function () {
+            var say = function (m) { $('bf-copied').textContent = m; };
+            if (!navigator.clipboard) { say(share); return; }
+            navigator.clipboard.writeText(share).then(function () { say('Copied. Paste it wherever you like.'); }, function () { say(share); });
+        });
+        draw();
+    })();
+    </script>
+    <script src="analytics.js"></script>
+</body>
+</html>
