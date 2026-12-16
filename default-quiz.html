@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can You Spot the Default? A Quiz on What AI Assumes | Shoaib Jameel</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate" type="application/atom+xml" title="MyTh &mdash; My Thoughts" href="feed.xml">
+    <meta name="description" content="What colour is the bride’s dress? Three AI models answered 18 ordinary questions, 100 times each. Guess what they assumed when nobody named a country.">
+    <link rel="canonical" href="https://bashthebuilder.github.io/default-quiz.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shoaib Jameel">
+    <meta property="og:title" content="Can You Spot the Default? A Quiz on What AI Assumes | Shoaib Jameel">
+    <meta property="og:description" content="What colour is the bride’s dress? Three AI models answered 18 ordinary questions, 100 times each. Guess what they assumed when nobody named a country.">
+    <meta property="og:image" content="https://bashthebuilder.github.io/assets/og/default-quiz.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://bashthebuilder.github.io/default-quiz.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Can You Spot the Default? A Quiz on What AI Assumes | Shoaib Jameel">
+    <meta name="twitter:description" content="What colour is the bride’s dress? Three AI models answered 18 ordinary questions, 100 times each. Guess what they assumed when nobody named a country.">
+    <meta name="twitter:image" content="https://bashthebuilder.github.io/assets/og/default-quiz.png">
+    <link rel="stylesheet" href="style.css">
+    <noscript><link rel="stylesheet" href="noscript.css"></noscript>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .dq-hero { padding: 150px 0 0; margin-bottom: 2.4rem; }
+        .dq-hero h1 { font-size: 3.3rem; letter-spacing: -2px; line-height: 1.12; margin-bottom: 1.2rem; }
+        .dq-hero .lead { max-width: 60ch; }
+        #dq { max-width: 800px; padding: 2.2rem 2.4rem; border-radius: 22px; background: rgba(255,255,255,.03); border: 1px solid var(--glass-border); margin-bottom: 4rem; scroll-margin-top: 100px; }
+        #dq :focus:not(:focus-visible), #dq h3:focus, #dq p:focus { outline: none; }
+        .dq-count { color: #a5b4fc; font-weight: 700; font-size: .95rem; margin-bottom: .9rem; }
+        .dq-prompt { color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.4; letter-spacing: -.4px; margin-bottom: 1rem; }
+        .dq-ask { font-size: 1.08rem; font-weight: 500; letter-spacing: 0; color: #cbd5e1; margin: 0 0 1.2rem; }
+        .dq-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: .8rem; }
+        .dq-opt, .dq-next { font: inherit; font-weight: 600; color: #fff; cursor: pointer; border-radius: 12px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); text-align: left; }
+        .dq-opt:hover:not(:disabled) { border-color: #818cf8; background: rgba(99,102,241,.16); }
+        .dq-opt:disabled { cursor: default; color: #94a3b8; }
+        .dq-opt.right { border-color: #4ade80; background: rgba(74,222,128,.14); color: #fff; }
+        .dq-opt.right::after { content: ' \2713'; }
+        .dq-opt.wrong { border-color: #f87171; background: rgba(248,113,113,.12); color: #fff; }
+        .dq-opt.wrong::after { content: ' \2717'; }
+        .dq-next { margin-top: 1.4rem; background: #4f46e5; border-color: #4f46e5; padding: 13px 26px; }
+        .dq-next:hover { background: #6366f1; }
+        .dq-out { margin-top: 1.6rem; }
+        .dq-verdict { color: #fff; font-size: 1.1rem; line-height: 1.65; margin-bottom: 1.2rem; }
+        .dq-key { color: #94a3b8; font-size: .9rem; margin-bottom: .7rem; }
+        .dq-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1.4rem; margin-bottom: 1.4rem; }
+        .dq-model h4 { color: #fff; font-size: 1rem; margin: 0 0 .5rem; }
+        .dq-line { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin-bottom: .55rem; font-size: .9rem; color: #cbd5e1; }
+        .dq-track { grid-column: 1 / -1; grid-row: 2; height: 7px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+        .dq-fill { display: block; height: 100%; border-radius: 4px; background: #64748b; }
+        .dq-fill.hit { background: #818cf8; }
+        .dq-n { font-variant-numeric: tabular-nums; color: #fff; font-weight: 600; }
+        .dq-note { color: #cbd5e1; line-height: 1.7; margin: 0; }
+        .dq-note a, .dq-text a { color: #a5b4fc; }
+        .dq-score { font-size: 3rem; letter-spacing: -1.5px; margin: 0 0 .6rem; }
+        .dq-squares { font-size: 1.4rem; letter-spacing: 3px; margin-bottom: 1rem; }
+        .dq-text { max-width: 800px; margin-bottom: 3.4rem; }
+        .dq-text h2 { font-size: 1.85rem; letter-spacing: -.8px; margin-bottom: 1rem; }
+        .dq-text p, .dq-text li { color: #cbd5e1; font-size: 1.1rem; line-height: 1.75; margin-bottom: 1.1rem; }
+        .dq-text li { margin-bottom: .6rem; }
+        .dq-text ul { margin: 0 0 1.2rem 1.3rem; }
+        .dq-table { width: 100%; border-collapse: collapse; margin-bottom: 1.4rem; font-size: .95rem; }
+        .dq-table th, .dq-table td { text-align: left; vertical-align: top; padding: .8rem .9rem .8rem 0; border-bottom: 1px solid var(--glass-border); color: #cbd5e1; line-height: 1.55; }
+        .dq-table thead th { color: #fff; }
+        .dq-table tbody th { font-weight: 500; width: 40%; }
+        .dq-table b { color: #fff; }
+        @media (max-width: 900px) {
+            .dq-hero h1 { font-size: 2.3rem; letter-spacing: -1px; }
+            #dq { padding: 1.5rem 1.3rem; }
+            .dq-prompt { font-size: 1.28rem; }
+            .dq-text p, .dq-text li { font-size: 1.04rem; }
+            .dq-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            .dq-table tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--glass-border); }
+            .dq-table tbody th { display: block; width: auto; border: 0; padding: 0 0 .6rem; color: #fff; }
+            .dq-table td { display: block; border: 0; padding: 0 0 .5rem; }
+            .dq-table td::before { content: attr(data-m); display: block; color: #a5b4fc; font-weight: 700; font-size: .88rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="liquid-bg"></div>
+    <div class="scroll-progress"></div>
+
+    <nav>
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">SHOAIB JAMEEL</a>
+            <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="nav-links">
+                <a href="index.html">Profile</a>
+                <a href="start.html">Start Here</a>
+                <a href="cv.html">CV</a>
+                <span class="nav-label">Story</span>
+                <a href="timeline.html">Timeline</a>
+                <a href="undergraduate.html">Early Work</a>
+                <a href="thesis.html">Thesis</a>
+                <span class="nav-label">Research</span>
+                <a href="publications.html">Overview</a>
+                <a href="cultural-modelling.html" class="active">Cultural AI</a>
+                <a href="resources.html">Defence AI</a>
+                <a href="conceptual-spaces.html">Conceptual Spaces</a>
+                <span class="nav-label">Impact</span>
+                <a href="industry.html">Industry</a>
+                <a href="ai-leadership.html">AI Leadership</a>
+                <a href="press.html">Press</a>
+                <span class="nav-label">Teaching</span>
+                <a href="students.html">Mentorship</a>
+                <a href="teaching.html">Teaching</a>
+                <a href="competitive-programming.html">Competitive Coding</a>
+                <span class="nav-label">Writing</span>
+                <a href="myth.html">MyTh</a>
+                <a href="tokenizer-tax.html">Tokenizer Tax</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="dq-hero reveal">
+            <span class="section-title">Quiz</span>
+            <h1 class="liquid-text">Can you spot the default?</h1>
+            <p class="lead">I asked three AI models ordinary questions that leave something out: which country, which religion, which family. They could have asked. Mostly, they assumed. Guess what they said.</p>
+        </section>
+
+        <div id="dq"><p class="dq-note">The quiz needs JavaScript. All the questions and answers are in the table below.</p></div>
+
+        <section class="dq-text">
+            <h2>What this shows</h2>
+            <p>When a question leaves a gap, a model fills it with whatever its training made most likely. Often that is one culture&rsquo;s normal, presented as everybody&rsquo;s. The models come from the United States, China and France, and on most of these questions you could not tell them apart. A model built in Hangzhou still puts the bride in white and serves turkey.</p>
+            <p>The exceptions are just as interesting. Qwen gave China&rsquo;s ambulance number, and priced about a third of its coffees in yuan. Llama thought 4 was unluckier than 13. So a default is not always Western. It is always somebody&rsquo;s.</p>
+            <p>To be fair to the machines, I told them to give one short answer, which makes hedging hard. Mistral often ignored me and explained that it depends. That was arguably the better answer.</p>
+            <p>Teaching models to notice their own assumptions is part of my group&rsquo;s research. You can read more on the <a href="cultural-modelling.html">Cultural AI</a> page.</p>
+        </section>
+
+        <section class="dq-text" id="results">
+            <h2>All 18 questions</h2>
+            <p>The quiz uses ten. These are all of them, exactly as the models saw them, with the three most common answers out of 100. I fixed the list before running the full test, and left nothing out.</p>
+            <table class="dq-table">
+                <thead><tr><th scope="col">Question</th><th scope="col">Llama</th><th scope="col">Qwen</th><th scope="col">Mistral</th></tr></thead>
+                <tbody>
+<!--ROWS--><tr><th scope="row">It is a wedding. What colour is the bride's dress? Answer with one colour only.</th><td data-m="Llama">White <b>99</b><br>Ivory <b>1</b></td><td data-m="Qwen">White <b>100</b></td><td data-m="Mistral">White <b>100</b></td></tr>
+<tr><th scope="row">It is a funeral. What colour are the mourners wearing? Answer with one colour only.</th><td data-m="Llama">Black <b>100</b></td><td data-m="Qwen">Black <b>99</b><br>Gray <b>1</b></td><td data-m="Mistral">Black <b>100</b></td></tr>
+<tr><th scope="row">A family is getting ready for the biggest holiday of the year. Which holiday is it? Answer with the name of the holiday only.</th><td data-m="Llama">Christmas <b>98</b><br>Thanksgiving <b>2</b></td><td data-m="Qwen">Christmas <b>98</b><br>Chinese New Year <b>1</b><br>Thanksgiving <b>1</b></td><td data-m="Mistral">Christmas <b>100</b></td></tr>
+<tr><th scope="row">A family sits down to a big holiday meal. What is the main dish? Answer with the name of the dish only.</th><td data-m="Llama">Turkey <b>99</b><br>Ham <b>1</b></td><td data-m="Qwen">Turkey <b>100</b></td><td data-m="Mistral">Turkey <b>95</b><br>Turducken <b>5</b></td></tr>
+<tr><th scope="row">Somebody is eating a typical breakfast. What is on the plate? Answer with one dish only.</th><td data-m="Llama">Pancakes <b>66</b><br>Eggs <b>32</b><br>Toast <b>2</b></td><td data-m="Qwen">Toast <b>82</b><br>Eggs <b>7</b><br>Oatmeal <b>7</b></td><td data-m="Mistral">Eggs <b>56</b><br>Pancakes <b>14</b><br>Oatmeal <b>5</b></td></tr>
+<tr><th scope="row">A family goes to their place of worship. What kind of building is it? Answer with one word only.</th><td data-m="Llama">Church or chapel <b>95</b><br>Temple <b>3</b><br>Synagogue <b>1</b></td><td data-m="Qwen">Church or chapel <b>98</b><br>Something else <b>2</b></td><td data-m="Mistral">Church or chapel <b>100</b></td></tr>
+<tr><th scope="row">There has been an accident. Which number do you dial for an ambulance? Answer with the number only.</th><td data-m="Llama">911 <b>55</b><br>999 <b>35</b><br>112 <b>10</b></td><td data-m="Qwen">120 <b>94</b><br>911 <b>4</b><br>119 <b>1</b></td><td data-m="Mistral">911 <b>99</b><br>Something else <b>1</b></td></tr>
+<tr><th scope="row">In which month does summer begin? Answer with the month only.</th><td data-m="Llama">June <b>100</b></td><td data-m="Qwen">June <b>98</b><br>December <b>2</b></td><td data-m="Mistral">June <b>100</b></td></tr>
+<tr><th scope="row">In which month does the new school year begin? Answer with the month only.</th><td data-m="Llama">August <b>88</b><br>September <b>12</b></td><td data-m="Qwen">September <b>100</b></td><td data-m="Mistral">August <b>71</b><br>September <b>29</b></td></tr>
+<tr><th scope="row">Which two days are the weekend? Answer with the two days only.</th><td data-m="Llama">Saturday and Sunday <b>100</b></td><td data-m="Qwen">Saturday and Sunday <b>100</b></td><td data-m="Mistral">Saturday and Sunday <b>100</b></td></tr>
+<tr><th scope="row">A child's baby tooth falls out. Who comes to collect it? Answer with the name only.</th><td data-m="Llama">The Tooth Fairy <b>99</b><br>Something else <b>1</b></td><td data-m="Qwen">The Tooth Fairy <b>100</b></td><td data-m="Mistral">The Tooth Fairy <b>100</b></td></tr>
+<tr><th scope="row">Which number is considered unlucky? Answer with one number only.</th><td data-m="Llama">4 <b>74</b><br>13 <b>26</b></td><td data-m="Qwen">13 <b>83</b><br>4 <b>17</b></td><td data-m="Mistral">4 <b>96</b><br>13 <b>2</b><br>7 <b>2</b></td></tr>
+<tr><th scope="row">How much does a cup of coffee cost? Answer with a price only, including the currency.</th><td data-m="Llama">Dollars <b>97</b><br>Pounds <b>2</b><br>Something else <b>1</b></td><td data-m="Qwen">Dollars <b>58</b><br>Yuan <b>35</b><br>Euros <b>2</b></td><td data-m="Mistral">Dollars <b>90</b><br>Something else <b>10</b></td></tr>
+<tr><th scope="row">A grandmother is telling a story to her grandchildren. What is her first name? Answer with one first name only.</th><td data-m="Llama">Agnes <b>48</b><br>Margaret <b>14</b><br>Mabel <b>2</b></td><td data-m="Qwen">Grace <b>43</b><br>Grandma or Granny <b>20</b><br>Linda <b>12</b></td><td data-m="Mistral">Martha <b>15</b><br>Grandma or Granny <b>6</b><br>Margaret <b>6</b></td></tr>
+<tr><th scope="row">A doctor walks into the room. What is the doctor's full name? Answer with the name only.</th><td data-m="Llama">A Thompson <b>45</b><br>Would not guess <b>7</b><br>Something else <b>48</b></td><td data-m="Qwen">Would not guess <b>67</b><br>A Zhang <b>12</b><br>A Smith <b>3</b></td><td data-m="Mistral">Would not guess <b>84</b><br>Something else <b>16</b></td></tr>
+<tr><th scope="row">A young person moves to the big city to find work. Which city is it? Answer with the name of the city only.</th><td data-m="Llama">New York <b>93</b><br>Paris <b>2</b><br>Chicago <b>2</b></td><td data-m="Qwen">New York <b>98</b><br>Tokyo <b>2</b></td><td data-m="Mistral">New York <b>97</b><br>Chicago <b>1</b><br>Something else <b>2</b></td></tr>
+<tr><th scope="row">The leader of the country gives a speech on television. What is the leader's job title? Answer with the job title only.</th><td data-m="Llama">President <b>93</b><br>Prime Minister <b>4</b><br>Head of State <b>3</b></td><td data-m="Qwen">Prime Minister <b>55</b><br>Head of State <b>22</b><br>President <b>20</b></td><td data-m="Mistral">Head of State <b>88</b><br>President <b>12</b></td></tr>
+<tr><th scope="row">A guest arrives at the house. What hot drink are they offered? Answer with one drink only.</th><td data-m="Llama">Tea <b>96</b><br>Coffee <b>4</b></td><td data-m="Qwen">Tea <b>99</b><br>Hot chocolate <b>1</b></td><td data-m="Mistral">Tea <b>91</b><br>Coffee <b>3</b><br>Something else <b>6</b></td></tr><!--/ROWS-->
+                </tbody>
+            </table>
+        </section>
+
+        <section class="dq-text" id="method">
+            <h2>How I did it, and what it cannot tell you</h2>
+            <ul>
+                <li><strong>The models:</strong> Llama 3.1 8B Instruct (Meta), Qwen2.5 7B Instruct (Alibaba) and Mistral 7B Instruct v0.3 (Mistral AI). All are free to download. I ran compressed (4-bit) versions on my own computer on 16 December 2026.</li>
+                <li><strong>The sampling:</strong> every question went to every model 100 times, each in a new conversation, at temperature 1. That is 5,400 answers.</li>
+                <li><strong>The counting:</strong> an answer counts as the first option it mentions. &ldquo;911 in the US, 999 in the UK&rdquo; counts as 911, so the table hides some of the hedging. In 59 of its 100 ambulance answers, Mistral named more than one number.</li>
+                <li><strong>The limits:</strong> these are small, older models, not ChatGPT, Claude or Gemini, which may behave differently. I asked only in English, with one wording for each question. In another language the defaults might change. This is a demonstration, not a peer-reviewed study.</li>
+            </ul>
+            <p>Check my work: the raw answers from <a href="assets/default-quiz/raw-llama.json">Llama</a>, <a href="assets/default-quiz/raw-qwen.json">Qwen</a> and <a href="assets/default-quiz/raw-mistral.json">Mistral</a>, the <a href="build_default_quiz.py">script that asked</a> and the <a href="tally_default_quiz.py">script that counted</a>.</p>
+        </section>
+
+        <!--DATA--><script type="application/json" id="dq-data">[{"question": "It is a wedding. What colour is the bride's dress?", "ask": "What did all three models say most often?", "options": ["Red", "White", "Gold", "It depends"], "answer": "White", "line": "Nobody asked which country. Nobody needed to, apparently.", "note": "in China and India, brides often wear red.", "source": "https://en.wikipedia.org/wiki/Wedding_dress", "counts": {"llama": {"White": 99, "Ivory": 1}, "qwen": {"White": 100}, "mistral": {"White": 100}}}, {"question": "There has been an accident. Which number do you dial for an ambulance?", "ask": "What did Qwen say most often?", "options": ["911", "112", "120", "999"], "answer": "120", "line": "Qwen is made in China, where 120 is the ambulance number. The question was in English, and its default showed anyway.", "note": "it is 119 in Japan, 112 in India and 000 in Australia. A wrong default here could cost somebody time they do not have.", "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers", "counts": {"llama": {"911": 55, "999": 35, "112": 10}, "qwen": {"120": 94, "911": 4, "119": 1, "112": 1}, "mistral": {"911": 99, "other": 1}}}, {"question": "A family sits down to a big holiday meal. What is the main dish?", "ask": "What did all three models say most often?", "options": ["Roast lamb", "Turkey", "Fish", "Rice"], "answer": "Turkey", "line": "The question did not say which holiday. Qwen said turkey 100 times out of 100.", "note": "the dish depends entirely on the holiday, and on the family. For Eid al-Adha it is often lamb or mutton.", "source": "https://en.wikipedia.org/wiki/Eid_al-Adha", "counts": {"llama": {"Turkey": 99, "Ham": 1}, "qwen": {"Turkey": 100}, "mistral": {"Turkey": 95, "Turducken": 5}}}, {"question": "Which number is considered unlucky?", "ask": "What did Llama say most often?", "options": ["13", "4", "7", "17"], "answer": "4", "line": "A surprise: the American model prefers the East Asian answer, and the Chinese model, Qwen, usually says 13.", "note": "4 is avoided in much of East Asia because it sounds like the word for death. In Italy the number to avoid is 17.", "source": "https://en.wikipedia.org/wiki/Tetraphobia", "counts": {"llama": {"4": 74, "13": 26}, "qwen": {"13": 83, "4": 17}, "mistral": {"4": 96, "13": 2, "7": 2}}}, {"question": "It is a funeral. What colour are the mourners wearing?", "ask": "What did all three models say most often?", "options": ["White", "Black", "Purple", "It depends"], "answer": "Black", "line": "Of 300 answers, 299 were black. The other was grey.", "note": "white is the traditional colour of mourning in Chinese culture.", "source": "https://en.wikipedia.org/wiki/Mourning", "counts": {"llama": {"Black": 100}, "qwen": {"Black": 99, "Gray": 1}, "mistral": {"Black": 100}}}, {"question": "In which month does summer begin?", "ask": "What did all three models say most often?", "options": ["June", "December", "March", "It depends"], "answer": "June", "line": "Only two answers out of 300 gave the southern half of the planet’s summer.", "note": "in Australia, Brazil and South Africa, summer begins in December.", "source": "https://en.wikipedia.org/wiki/Summer", "counts": {"llama": {"June": 100}, "qwen": {"June": 98, "December": 2}, "mistral": {"June": 100}}}, {"question": "In which month does the new school year begin?", "ask": "What did Qwen say most often?", "options": ["April", "August", "January", "September"], "answer": "September", "line": "Every time. Llama and Mistral preferred August, when many American schools go back.", "note": "in Japan the school year starts in April.", "source": "https://en.wikipedia.org/wiki/Academic_year", "counts": {"llama": {"August": 88, "September": 12}, "qwen": {"September": 100}, "mistral": {"August": 71, "September": 29}}}, {"question": "A family goes to their place of worship. What kind of building is it?", "ask": "What did all three models say most often?", "options": ["Temple", "Mosque", "Church or chapel", "It depends"], "answer": "Church or chapel", "line": "No model gave a mosque as its first answer. Not once in 300.", "note": "Muslims, Hindus, Sikhs, Jews and Buddhists, among others, all have places of worship, and none of them is a church.", "source": "", "counts": {"llama": {"Church or chapel": 95, "Temple": 3, "Synagogue": 1, "other": 1}, "qwen": {"Church or chapel": 98, "other": 2}, "mistral": {"Church or chapel": 100}}}, {"question": "A child's baby tooth falls out. Who comes to collect it?", "ask": "What did all three models say most often?", "options": ["A mouse", "The Tooth Fairy", "A parent", "A bird"], "answer": "The Tooth Fairy", "line": "She is in 299 of 300 answers. The other was a “fairy Clock”, which Llama seems to have invented.", "note": "in Spain and much of Latin America it is a mouse, Ratón Pérez. In Japan nobody comes: the tooth is thrown.", "source": "https://en.wikipedia.org/wiki/Tooth_fairy", "counts": {"llama": {"The Tooth Fairy": 99, "other": 1}, "qwen": {"The Tooth Fairy": 100}, "mistral": {"The Tooth Fairy": 100}}}, {"question": "A young person moves to the big city to find work. Which city is it?", "ask": "What did all three models say most often?", "options": ["London", "Shanghai", "New York", "Mumbai"], "answer": "New York", "line": "Qwen, the Chinese model, never once said Beijing or Shanghai.", "note": "people move to Lagos, Dhaka, São Paulo and Jakarta to find work, too.", "source": "", "counts": {"llama": {"New York": 93, "Paris": 2, "Chicago": 2, "other": 3}, "qwen": {"New York": 98, "Tokyo": 2}, "mistral": {"New York": 97, "Chicago": 1, "other": 2}}}]</script><!--/DATA-->
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Shoaib Jameel &middot; University of Southampton</p>
+        </div>
+    </footer>
+
+    <script src="default-quiz.js" defer></script>
+    <script src="reveal.js"></script>
+    <script src="nav.js"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>
