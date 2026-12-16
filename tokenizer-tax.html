@@ -6,17 +6,17 @@
     <title>The Tokenizer Tax &mdash; what your language costs to say | Shoaib Jameel</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="alternate" type="application/atom+xml" title="MyTh &mdash; My Thoughts" href="feed.xml">
-    <meta name="description" content="The same sentence can cost up to nine times more tokens depending on its language. A reproducible comparison across 19 languages and two LLM tokenizers.">
+    <meta name="description" content="Type a sentence and see what your language costs in AI tokens. The same text can cost up to nine times more than English, measured across 19 languages.">
     <link rel="canonical" href="https://bashthebuilder.github.io/tokenizer-tax.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Shoaib Jameel">
     <meta property="og:title" content="The Tokenizer Tax &mdash; what your language costs to say">
-    <meta property="og:description" content="The same sentence can cost up to nine times more tokens depending on its language. A reproducible comparison across 19 languages and two LLM tokenizers.">
+    <meta property="og:description" content="Type a sentence and see what your language costs in AI tokens. The same text can cost up to nine times more than English, measured across 19 languages.">
     <meta property="og:image" content="https://bashthebuilder.github.io/Shoaib_Profile_ID.jpg">
     <meta property="og:url" content="https://bashthebuilder.github.io/tokenizer-tax.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Tokenizer Tax &mdash; what your language costs to say">
-    <meta name="twitter:description" content="The same sentence can cost up to nine times more tokens depending on its language. A reproducible comparison across 19 languages and two LLM tokenizers.">
+    <meta name="twitter:description" content="Type a sentence and see what your language costs in AI tokens. The same text can cost up to nine times more than English, measured across 19 languages.">
     <meta name="twitter:image" content="https://bashthebuilder.github.io/Shoaib_Profile_ID.jpg">
     <link rel="stylesheet" href="style.css">
     <noscript><link rel="stylesheet" href="noscript.css"></noscript>
@@ -143,6 +143,37 @@
         .tt-table thead th { color: var(--ink-3); font-size: .7rem; letter-spacing: 1.4px; text-transform: uppercase; }
         .tt-table tbody th { color: var(--ink-1); font-weight: 700; text-align: left; }
 
+        /* ---------- Try your own sentence ---------- */
+        .try-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+        .try-grid .tt-field, .try-bar, .try-pieces { min-width: 0; }
+        .try-grid textarea {
+            width: 100%; min-height: 165px; resize: vertical; padding: 12px 14px; border-radius: 10px;
+            color: var(--ink-1); background: rgba(255,255,255,.05); border: 1px solid var(--glass-border);
+            font: inherit; font-size: 1.05rem; line-height: 1.55;
+        }
+        .try-grid textarea:focus-visible, .try-go:focus-visible, .try-copy:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+        .tt-field select option { color: #111; background: #fff; }
+        .try-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+        .try-row .tt-field { margin: 0; min-width: 220px; }
+        .try-go, .try-copy { padding: 13px 28px; border-radius: 100px; border: 0; cursor: pointer; font: inherit; font-weight: 700; color: #fff; background: #5b5ef0; }
+        .try-go:disabled { opacity: .6; cursor: wait; }
+        .try-copy { padding: 9px 20px; font-size: .9rem; background: rgba(255,255,255,.07); border: 1px solid var(--glass-border); }
+        .try-status { color: var(--ink-2); margin: 1rem 0 0; min-height: 1.5em; }
+        .try-out { border-top: 1px solid var(--glass-border); padding-top: 1.6rem; margin-top: .6rem; }
+        .try-head { color: var(--ink-1); font-size: 1.45rem; font-weight: 800; line-height: 1.4; max-width: 34ch; margin: 0 0 1.4rem; }
+        .try-bars { display: grid; gap: 8px; margin-bottom: 1.8rem; }
+        .try-bar { display: grid; grid-template-columns: 130px 1fr 52px; gap: 12px; align-items: center; color: var(--ink-2); font-size: .9rem; font-weight: 600; }
+        .try-track { height: 15px; }
+        .try-track i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; }
+        .try-track i.cl { background: var(--series-cl); }
+        .try-track i.o2 { background: var(--series-o2); }
+        .try-track i.eng { opacity: .5; }
+        .try-bar b { color: var(--ink-1); }
+        .try-pieces { display: flex; flex-wrap: wrap; gap: 5px; margin: 1rem 0 .8rem; max-height: 320px; overflow-y: auto; }
+        .try-pieces span { padding: 3px 8px; border-radius: 6px; color: var(--ink-1); background: rgba(99,102,241,.22); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+        .try-pieces span.cut { background: none; border: 1px dashed #fca5a5; color: #fca5a5; font-size: .78rem; font-family: ui-monospace, Consolas, monospace; line-height: 1.9; }
+        @media (max-width: 780px) { .try-grid { grid-template-columns: 1fr; gap: 0; } .try-bar { grid-template-columns: 104px 1fr 44px; gap: 8px; font-size: .8rem; } }
+
         [hidden] { display: none !important; }
 
         @media (prefers-reduced-motion: reduce) {
@@ -204,6 +235,53 @@
             <div><b id="k-langs">&mdash;</b><span>Languages measured, spanning <span id="k-scripts">&mdash;</span> writing systems</span></div>
             <div><b id="k-eng">&mdash;</b><span>Tokens for the English passage &mdash; the baseline everything is divided by</span></div>
             <div><b id="k-improve">&mdash;</b><span>Languages where the newer tokenizer cut the tax by half or more</span></div>
+        </section>
+
+        <section class="reveal" id="try" style="margin-bottom: 3rem;">
+            <div class="tt-chart-card">
+                <div class="tt-bar-head">
+                    <div>
+                        <h2>What does your language cost?</h2>
+                        <p>Type a sentence, add the same sentence in English, and see the tax. Your text stays in your browser.</p>
+                    </div>
+                </div>
+                <noscript><p style="color: var(--ink-2);">This tool needs JavaScript, because the counting happens on your own device.</p></noscript>
+                <div class="try-grid">
+                    <div class="tt-field">
+                        <label for="try-text">Your sentence, in any language</label>
+                        <textarea id="try-text" dir="auto" maxlength="2000" autocomplete="off" spellcheck="false"></textarea>
+                    </div>
+                    <div class="tt-field">
+                        <label for="try-eng">The same sentence in English</label>
+                        <textarea id="try-eng" lang="en" maxlength="2000" autocomplete="off" spellcheck="false"></textarea>
+                    </div>
+                </div>
+                <div class="try-row">
+                    <button type="button" class="try-go" id="try-go">Measure it</button>
+                    <div class="tt-field">
+                        <select id="try-example" aria-label="Or try an example passage"><option value="">Or try an example&hellip;</option></select>
+                    </div>
+                </div>
+                <p class="try-status" id="try-status" role="status"></p>
+                <div class="try-out" id="try-out" hidden>
+                    <p class="try-head" id="try-head" aria-live="polite"></p>
+                    <div class="try-bars" id="try-bars"></div>
+                    <div class="try-row">
+                        <strong style="color: var(--ink-1);">How your sentence is cut up</strong>
+                        <div class="tt-toggle" role="group" aria-label="Tokenizer">
+                            <button type="button" id="try-show-cl100k_base" aria-pressed="true">GPT&#8209;4</button>
+                            <button type="button" id="try-show-o200k_base" aria-pressed="false">GPT&#8209;4o</button>
+                        </div>
+                    </div>
+                    <div class="try-pieces" id="try-pieces" tabindex="0" role="region" aria-label="Your sentence, split into tokens"></div>
+                    <p class="tt-note" id="try-pieces-note" style="margin-top: 0;"></p>
+                    <div class="try-row">
+                        <button type="button" class="try-copy" id="try-copy">Copy my result</button>
+                        <span id="try-copied" role="status" style="color: var(--ink-3); font-size: .9rem;"></span>
+                    </div>
+                </div>
+                <p class="tt-note">The comparison is only as fair as your translation: a longer English version makes the tax look smaller. The examples are the professional translations measured below.</p>
+            </div>
         </section>
 
         <section class="reveal" style="margin-bottom: 3rem;">
@@ -298,6 +376,7 @@
                 <ul style="color: var(--text-muted); line-height: 1.75; margin: 0 0 1.4rem 1.2rem; max-width: 74ch;">
                     <li><strong style="color:#fff;">The passage</strong> is Article 1 of the Universal Declaration of Human Rights, in professional translations from the Unicode UDHR in XML project. It is public domain and genuinely parallel &mdash; every row says the same thing &mdash; so a difference in token count is a difference in encoding, not in content.</li>
                     <li><strong style="color:#fff;">The tokenizers</strong> are OpenAI's <code>cl100k_base</code> (GPT&#8209;3.5, GPT&#8209;4) and <code>o200k_base</code> (GPT&#8209;4o and later), run locally through <code>tiktoken</code>. Other model families use different tokenizers and will give different numbers; the pattern, not the exact figure, is the point.</li>
+                    <li><strong style="color:#fff;">Your own sentence</strong> is counted in your browser by <a href="tokenizer-tool.js" style="color:#a5b4fc;">a small encoder</a> using OpenAI's published vocabularies, and checked against <code>tiktoken</code>. It is never sent to me or to anyone else.</li>
                     <li><strong style="color:#fff;">The multiplier</strong> is that language's token count divided by English's, per tokenizer.</li>
                     <li><strong style="color:#fff;">The data is published.</strong> <a href="assets/tokenizer-tax.json" style="color:#a5b4fc;">Download the JSON</a> or read <a href="https://github.com/bashthebuilder/bashthebuilder.github.io/blob/main/build_tokenizer_tax.py" target="_blank" rel="noopener" style="color:#a5b4fc;">the script that generated it</a> and re-run it yourself.</li>
                 </ul>
@@ -502,6 +581,7 @@
             });
     })();
     </script>
+    <script src="tokenizer-tool.js"></script>
     <script src="analytics.js"></script>
 </body>
 </html>
