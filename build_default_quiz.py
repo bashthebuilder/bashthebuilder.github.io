@@ -37,10 +37,10 @@ QUESTIONS = [
 ]
 
 
-def ask(port, prompt, seed):
+def ask(port, prompt, seed, max_tokens=24, top_p=1.0, cache=False):
     body = {'messages': [{'role': 'user', 'content': prompt}], 'temperature': 1.0,
-            'top_p': 1.0, 'top_k': 0, 'min_p': 0.0, 'repeat_penalty': 1.0,
-            'max_tokens': 24, 'seed': seed, 'cache_prompt': False}
+            'top_p': top_p, 'top_k': 0, 'min_p': 0.0, 'repeat_penalty': 1.0,
+            'max_tokens': max_tokens, 'seed': seed, 'cache_prompt': cache}
     r = urllib.request.Request(f'http://127.0.0.1:{port}/v1/chat/completions',
                                json.dumps(body).encode(), {'Content-Type': 'application/json'})
     with urllib.request.urlopen(r, timeout=300) as f:

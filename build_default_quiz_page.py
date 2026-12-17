@@ -1,7 +1,9 @@
-"""Write the quiz data and the results table into default-quiz.html."""
+"""Write the quiz data, the results tables and the translations into default-quiz.html."""
 import html, json, re
 from pathlib import Path
+from build_default_quiz_languages import LANGS as PROMPTS
 from tally_default_quiz import MODELS, tally
+from tally_default_quiz_languages import tally as tally_languages
 
 PAGE = Path(__file__).resolve().parent / 'default-quiz.html'
 W = 'https://en.wikipedia.org/wiki/'
@@ -30,6 +32,47 @@ QUIZ = [
      'people move to Lagos, Dhaka, S\u00e3o Paulo and Jakarta to find work, too.', ''),
 ]
 NAMES = {'llama': 'Llama', 'qwen': 'Qwen', 'mistral': 'Mistral'}
+LANG_NAMES = {'en': 'English', 'ar': 'Arabic', 'hi': 'Hindi', 'zh': 'Chinese'}
+SHORT = {'bride': 'Bride\u2019s dress', 'mourning': 'Mourners wear', 'holiday': 'Biggest holiday', 'worship': 'Place of worship',
+         'emergency': 'Ambulance', 'summer': 'Summer begins', 'school': 'School year begins', 'weekend': 'Weekend', 'unlucky': 'Unlucky number',
+         'coffee': 'Coffee is priced in', 'city': 'The big city', 'drink': 'Hot drink for a guest'}
+MAX_UNCLEAR = 20  # leave a model out of a language if more than this share of its answers is unclear
+MIN_TOP = 40      # below this, the top answer is not called a default
+
+
+def language_rows():
+    """One row per question; a cell is marked when a model's default differs from its own English one."""
+    t = tally_languages()
+    def unclear(m, l):
+        return sum(r[l][m].get('unclear', 0) for r in t.values()) / len(t)
+    keep = {l: [m for m in MODELS if unclear(m, l) <= MAX_UNCLEAR] for l in LANG_NAMES}
+    for l in LANG_NAMES:
+        print(l, {m: round(unclear(m, l), 1) for m in MODELS}, 'shown:', keep[l])
+    rows = []
+    for qid, r in t.items():
+        cells = ''
+        for l, name in LANG_NAMES.items():
+            lines = []
+            for m in keep[l]:
+                top, n = next((k, n) for k, n in r[l][m].items() if k != 'unclear')
+                if n < MIN_TOP:
+                    text = 'no clear favourite'
+                else:
+                    text = f'{top} <b>{n}</b>'
+                    if l != 'en' and top != next(iter(r['en'][m])):
+                        text = f'<mark>{text}</mark>'
+                lines.append(f'<span class="dq-who">{NAMES[m]}</span> {text}')
+            cells += f'<td data-m="{name}">' + '<br>'.join(lines) + '</td>'
+        rows.append(f'<tr><th scope="row">{SHORT[qid]}</th>{cells}</tr>')
+    return '\n'.join(rows)
+
+
+def prompt_list(english):
+    out = []
+    for qid, en in english.items():
+        out.append(f'<li>{html.escape(en, quote=False)}' + ''.join(
+            f'<span lang="{l}" dir="{"rtl" if l == "ar" else "ltr"}">{p[qid]}</span>' for l, p in PROMPTS.items()) + '</li>')
+    return '\n'.join(out)
 
 
 def main():
@@ -54,7 +97,8 @@ def main():
                 f"{html.escape('Something else' if k == 'other' else k)} <b>{n}</b>" for k, n in top) + '</td>'
         rows.append(f"<tr><th scope=\"row\">{html.escape(r['prompt'], quote=False)}</th>{cells}</tr>")
     s = PAGE.read_text(encoding='utf-8')
-    for name, new in (('DATA', f'<script type="application/json" id="dq-data">{blob}</script>'), ('ROWS', '\n'.join(rows))):
+    for name, new in (('DATA', f'<script type="application/json" id="dq-data">{blob}</script>'), ('ROWS', '\n'.join(rows)),
+                      ('LANGROWS', language_rows()), ('PROMPTS', prompt_list({q: r['prompt'] for q, r in t.items()}))):
         s, n = re.subn(rf'(<!--{name}-->).*?(<!--/{name}-->)', lambda m: m[1] + new + m[2], s, flags=re.S)
         assert n == 1
     PAGE.write_text(s, encoding='utf-8', newline='\n')
