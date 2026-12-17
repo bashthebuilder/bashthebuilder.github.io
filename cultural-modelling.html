@@ -187,7 +187,7 @@
                     <h2 style="font-size: 2.2rem;">A Child in India Doesn't Know Fish &amp; Chips.</h2>
                     <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Neither does a child in Italy relate to a dosa. Reading-for-pleasure books are the "stepping stone" in a child's language development — but when a book's illustrations and references come from somewhere else entirely, the child can't picture their own world inside the story, and that gap makes the text itself harder to understand.</p>
                     <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Publishers already know this — it's why books get manually adapted for different markets. But manual geo-localisation of <em>illustrations</em> needs a visual artist, takes real time, and simply doesn't scale to the world's languages. The question this whole research programme asks: <span class="highlight-text">can a machine do this automatically</span> — swapping in age-, gender-, emotion- and pose-appropriate characters and objects from a different culture, while keeping the story's meaning intact?</p>
-                    <p style="color: var(--text-muted);">Every prototype on this page — spanning computer vision, diffusion models and now large language models — is an attempt at answering that question a little better than the last one.</p>
+                    <p style="color: var(--text-muted);">Every prototype on this page — spanning computer vision, <a href="https://en.wikipedia.org/wiki/Diffusion_model" target="_blank" rel="noopener" style="color:#a5b4fc;">diffusion models</a> and now large language models — is an attempt at answering that question a little better than the last one.</p>
                 </div>
                 <div>
                     <div class="cm-figure" data-full="assets/cultural-modelling/pdo-manual-geoloc.jpg">
@@ -352,13 +352,13 @@
                     <h3 style="margin-bottom: 0;">Stable Diffusion — Built for StoryWeaver's Own Publisher</h3>
                 </div>
             </div>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">A four-person <a href="https://www.southampton.ac.uk/" target="_blank" rel="noopener" style="color:#a5b4fc;">University of Southampton</a> Group Design Project — Aneesha Amodini, Victor Suarez, James Wald and Jakub Dylag — took the same problem to Stable Diffusion. Their report's external customer of record: <a href="https://prathambooks.org/" target="_blank" rel="noopener" style="color:#a5b4fc;">Pratham Books</a>, the publisher behind StoryWeaver itself.</p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">A four-person <a href="https://www.southampton.ac.uk/" target="_blank" rel="noopener" style="color:#a5b4fc;">University of Southampton</a> Group Design Project — Aneesha Amodini, Victor Suarez, James Wald and Jakub Dylag — took the same problem to <a href="https://en.wikipedia.org/wiki/Stable_Diffusion" target="_blank" rel="noopener" style="color:#a5b4fc;">Stable Diffusion</a>. Their report's external customer of record: <a href="https://prathambooks.org/" target="_blank" rel="noopener" style="color:#a5b4fc;">Pratham Books</a>, the publisher behind StoryWeaver itself.</p>
             <div class="cm-chips" style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom: 1.5rem;">
                 <span class="tag">Method 1: Prompt Augmentation with Keywords</span>
                 <span class="tag">Method 2: CLIP Embedding Mask</span>
                 <span class="tag">Method 3: Cross-Attention Control with Editorial Prompts</span>
             </div>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Real books were pulled directly from StoryWeaver — including <em>"The Mango Tree"</em> and <em>"A Street, or a Zoo?"</em> — and re-rendered in Japanese, Indian and Middle Eastern children's-book art styles. Evaluation combined Fréchet Inception Distance (FID) with an actual questionnaire sent to Japanese, Indian and Middle Eastern reviewers to rate cultural fit. Method 1 — simple keyword augmentation — won.</p>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Real books were pulled directly from StoryWeaver — including <em>"The Mango Tree"</em> and <em>"A Street, or a Zoo?"</em> — and re-rendered in Japanese, Indian and Middle Eastern children's-book art styles. Evaluation combined <a href="https://en.wikipedia.org/wiki/Fr%C3%A9chet_inception_distance" target="_blank" rel="noopener" style="color:#a5b4fc;">Fréchet Inception Distance (FID)</a> with an actual questionnaire sent to Japanese, Indian and Middle Eastern reviewers to rate cultural fit. Method 1 — simple keyword augmentation — won.</p>
             <div class="cm-figure" data-full="assets/cultural-modelling/gdp-poster.jpg" style="max-width: 560px; margin: 0 auto;">
                 <img src="assets/cultural-modelling/gdp-poster.jpg" alt="Group Design Project poster: Automatic Geo-alignment of Artwork in Children's Story Books" loading="lazy">
             </div>
@@ -377,7 +377,7 @@
                     <h3 style="margin-bottom: 0;">Probing BERT &amp; RoBERTa for Cultural Alignment</h3>
                 </div>
             </div>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">Indrajeet Sen's MSc project, <strong style="color:#fff;">"Automatic Geo-Alignment of Artwork,"</strong> went a step further: use language models themselves to identify which objects in a sentence are culturally swappable, and what they should become. The framing on the very first slide is the same one now driving frontier LLM research — an estimated <strong style="color:#fff;">617 million children and adolescents worldwide</strong> falling short of minimum reading proficiency (UNESCO).</p>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Indrajeet Sen's MSc project, <strong style="color:#fff;">"Automatic Geo-Alignment of Artwork,"</strong> went a step further: use language models themselves to identify which objects in a sentence are culturally swappable, and what they should become. The framing on the very first slide is the same one now driving frontier LLM research — an estimated <strong style="color:#fff;">617 million children and adolescents worldwide</strong> falling short of minimum reading proficiency (<a href="https://news.un.org/en/story/2017/09/565992" target="_blank" rel="noopener" style="color:#a5b4fc;">UNESCO</a>).</p>
             <div class="cm-chips" style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom: 1.5rem;">
                 <span class="tag">Cloze-Style Prompting (BERT / RoBERTa)</span>
                 <span class="tag">NLTK Part-of-Speech Tagging</span>

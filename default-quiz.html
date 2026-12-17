@@ -177,7 +177,7 @@
                 <li><strong>What is missing:</strong> six questions, on the holiday meal, breakfast, the baby tooth, the two names and the leader&rsquo;s job title. Their answers were too varied or too garbled for a script to sort fairly.</li>
                 <li><strong>&ldquo;No clear favourite&rdquo;</strong> means that no answer reached 40 out of 100.</li>
                 <li><strong>Mistral mixed its languages.</strong> About 57% of its answers to the Chinese questions included words in English or another European language.</li>
-                <li><strong>The English column</strong> is a new run, so its numbers differ slightly from the next table. Outside English, the models wandered into nonsense unless I ruled out their least likely words (top-p 0.9), so I asked in English again with the same setting.</li>
+                <li><strong>The English column</strong> is a new run, so its numbers differ slightly from the next table. Outside English, the models wandered into nonsense unless I ruled out their least likely words (<a href="https://en.wikipedia.org/wiki/Top-p_sampling">top-p</a> 0.9), so I asked in English again with the same setting.</li>
             </ul>
             <details class="dq-details" id="translations">
                 <summary>Read all 18 questions in Arabic, Hindi and Chinese (unchecked)</summary>
@@ -236,7 +236,7 @@
         <section class="dq-text" id="method">
             <h2>How I did it, and what it cannot tell you</h2>
             <ul>
-                <li><strong>The models:</strong> Llama 3.1 8B Instruct (Meta), Qwen2.5 7B Instruct (Alibaba) and Mistral 7B Instruct v0.3 (Mistral AI). All are free to download. I ran compressed (4-bit) versions on my own computer on 16 December 2026.</li>
+                <li><strong>The models:</strong> <a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct">Llama 3.1 8B Instruct</a> (Meta), <a href="https://huggingface.co/Qwen/Qwen2.5-7B-Instruct">Qwen2.5 7B Instruct</a> (Alibaba) and <a href="https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3">Mistral 7B Instruct v0.3</a> (Mistral AI). All are free to download. I ran compressed (4-bit) versions on my own computer on 16 December 2026.</li>
                 <li><strong>The sampling:</strong> every question went to every model 100 times, each in a new conversation, at temperature 1. That is 5,400 answers. The run in four languages added another 21,600.</li>
                 <li><strong>The counting:</strong> an answer counts as the first option it mentions. &ldquo;911 in the US, 999 in the UK&rdquo; counts as 911, so the table hides some of the hedging. In 59 of its 100 ambulance answers, Mistral named more than one number.</li>
                 <li><strong>The limits:</strong> these are small, older models, not ChatGPT, Claude or Gemini, which may behave differently. I used one wording for each question, and the <a href="#languages">translations</a> have not been checked by a fluent speaker. This is a demonstration, not a peer-reviewed study.</li>

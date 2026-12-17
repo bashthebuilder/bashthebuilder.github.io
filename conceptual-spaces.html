@@ -409,7 +409,7 @@
             <span class="section-title">The idea</span>
             <h2 style="font-size: 2.1rem; margin-bottom: 1.2rem;">What is a conceptual space?</h2>
 
-            <p style="color: var(--text-muted); margin-bottom: 1.2rem;">In 2000 the cognitive scientist <strong style="color:#fff;">Peter G&auml;rdenfors</strong> published <em>Conceptual Spaces: The Geometry of Thought</em>, arguing that AI had been forced into a false choice. On one side, <strong style="color:#e2e8f0;">symbolic</strong> representations &mdash; logic, ontologies, knowledge graphs &mdash; which are precise and explainable but brittle, and have no notion of one thing being <em>a bit like</em> another. On the other, <strong style="color:#e2e8f0;">connectionist</strong> representations &mdash; neural networks and their embeddings &mdash; which handle similarity beautifully but whose internals nobody can read.</p>
+            <p style="color: var(--text-muted); margin-bottom: 1.2rem;">In 2000 the cognitive scientist <a href="https://en.wikipedia.org/wiki/Peter_G%C3%A4rdenfors" target="_blank" rel="noopener" style="color:#a5b4fc;"><strong style="color:#fff;">Peter G&auml;rdenfors</strong></a> published <a href="https://www.lunduniversity.lu.se/lup/publication/2da033b8-ceea-4435-9b94-3de511a468e5" target="_blank" rel="noopener" style="color:#a5b4fc;"><em>Conceptual Spaces: The Geometry of Thought</em></a>, arguing that AI had been forced into a false choice. On one side, <strong style="color:#e2e8f0;">symbolic</strong> representations &mdash; logic, ontologies, <a href="https://en.wikipedia.org/wiki/Knowledge_graph" target="_blank" rel="noopener" style="color:#a5b4fc;">knowledge graphs</a> &mdash; which are precise and explainable but brittle, and have no notion of one thing being <em>a bit like</em> another. On the other, <strong style="color:#e2e8f0;">connectionist</strong> representations &mdash; neural networks and their embeddings &mdash; which handle similarity beautifully but whose internals nobody can read.</p>
 
             <p style="color: var(--text-muted); margin-bottom: 1.2rem;">G&auml;rdenfors proposed a third, intermediate level. Take a domain and identify its <strong style="color:#fff;">quality dimensions</strong>: the primitive features along which things in that domain actually vary. For colour, that is hue, saturation and brightness. For people, it might be height, age, education. For a wine, body, acidity, tannin. A conceptual space is then just the Cartesian product of those dimensions &mdash; and once you have it, three things follow for free.</p>
 
@@ -417,7 +417,7 @@
                 <span>Entities are points.</span> <span>Natural properties are convex regions.</span> <span>Similarity is distance.</span>
             </div>
 
-            <p style="color: var(--text-muted); margin-bottom: 1.2rem;">That third commitment &mdash; convexity &mdash; is the one that does the real work, and it is easy to miss why. A region is convex when, for any two points inside it, every point on the straight line between them is also inside it. G&auml;rdenfors' claim is that the properties human languages actually bother to name are exactly the convex ones. There is a word for <em>red</em>, and every colour between two reds is red. There is no single word for &ldquo;red or green but not yellow&rdquo;, because that region is full of holes.</p>
+            <p style="color: var(--text-muted); margin-bottom: 1.2rem;">That third commitment &mdash; convexity &mdash; is the one that does the real work, and it is easy to miss why. A region is <a href="https://en.wikipedia.org/wiki/Convex_set" target="_blank" rel="noopener" style="color:#a5b4fc;">convex</a> when, for any two points inside it, every point on the straight line between them is also inside it. G&auml;rdenfors' claim is that the properties human languages actually bother to name are exactly the convex ones. There is a word for <em>red</em>, and every colour between two reds is red. There is no single word for &ldquo;red or green but not yellow&rdquo;, because that region is full of holes.</p>
 
             <p style="color: var(--text-muted);">Convexity is what makes the geometry <em>reason</em> rather than merely <em>store</em>. If you know two things have a property, you get every point between them for free. That is induction, done by arithmetic.</p>
         </section>
@@ -515,7 +515,7 @@
                     </div>
                 </div>
 
-                <p class="cs-caption"><strong>These are real outputs, not an illustration.</strong> None of the attributes shown were used to build the space &mdash; the model never saw a population figure or a birth date. It saw only Wikipedia text and Wikidata types. Yet a single direction, fitted from a handful of training examples, recovers the ordering. Across 73 attribute-and-type combinations the average Spearman correlation was <strong>0.319</strong>, against 0.213 for the strongest prior model and 0.155 for skip-gram.</p>
+                <p class="cs-caption"><strong>These are real outputs, not an illustration.</strong> None of the attributes shown were used to build the space &mdash; the model never saw a population figure or a birth date. It saw only Wikipedia text and Wikidata types. Yet a single direction, fitted from a handful of training examples, recovers the ordering. Across 73 attribute-and-type combinations the average <a href="https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient" target="_blank" rel="noopener" style="color:#a5b4fc;">Spearman correlation</a> was <strong>0.319</strong>, against 0.213 for the strongest prior model and 0.155 for skip-gram.</p>
             </div>
 
             <p style="color: var(--text-muted); margin-bottom: 1rem;">And note where it goes wrong, because that matters more than where it goes right. Bermuda, Monaco, San Marino and Barbados are all <em>less</em> populous than Malta but rank above it. Ptolemy lived some five hundred years after Plato and is placed before him. The geometry approximates; it does not guarantee.</p>
@@ -617,7 +617,7 @@
 
                     <details class="cs-item">
                         <summary>Represent concepts that are not convex</summary>
-                        <div class="cs-item-body"><p>This is the theory's own boundary, not a bug. &ldquo;Not blue&rdquo; has no region (Figure 2). Neither does <em>weekend</em>, which is two disjoint stretches of a week. Wittgenstein's <em>game</em> &mdash; board games, ball games, solitaire, war games &mdash; is the classic case of a category with family resemblance but no common core. Force a convex region around it and you sweep in everything in between.</p></div>
+                        <div class="cs-item-body"><p>This is the theory's own boundary, not a bug. &ldquo;Not blue&rdquo; has no region (Figure 2). Neither does <em>weekend</em>, which is two disjoint stretches of a week. Wittgenstein's <em>game</em> &mdash; board games, ball games, solitaire, war games &mdash; is the classic case of a category with <a href="https://en.wikipedia.org/wiki/Family_resemblance" target="_blank" rel="noopener" style="color:#a5b4fc;">family resemblance</a> but no common core. Force a convex region around it and you sweep in everything in between.</p></div>
                     </details>
 
                     <details class="cs-item">
@@ -627,12 +627,12 @@
 
                     <details class="cs-item">
                         <summary>Do genuine logical composition</summary>
-                        <div class="cs-item-body"><p>Negation, quantification, nested scope. &ldquo;No student passed every module&rdquo; has no natural rendering as a region. Regions intersect and they contain; that is the whole of the logic you get for free. Anything richer has to come from a description logic sitting on top &mdash; which is exactly how we structured the AAAI work.</p></div>
+                        <div class="cs-item-body"><p>Negation, quantification, nested scope. &ldquo;No student passed every module&rdquo; has no natural rendering as a region. Regions intersect and they contain; that is the whole of the logic you get for free. Anything richer has to come from a <a href="https://en.wikipedia.org/wiki/Description_logic" target="_blank" rel="noopener" style="color:#a5b4fc;">description logic</a> sitting on top &mdash; which is exactly how we structured the AAAI work.</p></div>
                     </details>
 
                     <details class="cs-item">
                         <summary>Tell you what the dimensions are</summary>
-                        <div class="cs-item-body"><p>G&auml;rdenfors' theory assumes the quality dimensions are given. For colour they genuinely are. For &ldquo;insurgent activity&rdquo; or &ldquo;maritime vessel&rdquo; they are not, and getting them is most of the work. The earlier approach &mdash; multidimensional scaling over a distance matrix &mdash; is quadratic in the number of entities and simply cannot reach a million of them. Ours can, but the dimensions it finds are learned approximations, not perceptual primitives.</p></div>
+                        <div class="cs-item-body"><p>G&auml;rdenfors' theory assumes the quality dimensions are given. For colour they genuinely are. For &ldquo;insurgent activity&rdquo; or &ldquo;maritime vessel&rdquo; they are not, and getting them is most of the work. The earlier approach &mdash; <a href="https://en.wikipedia.org/wiki/Multidimensional_scaling" target="_blank" rel="noopener" style="color:#a5b4fc;">multidimensional scaling</a> over a distance matrix &mdash; is quadratic in the number of entities and simply cannot reach a million of them. Ours can, but the dimensions it finds are learned approximations, not perceptual primitives.</p></div>
                     </details>
 
                     <details class="cs-item">
